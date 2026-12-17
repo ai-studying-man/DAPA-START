@@ -1,4 +1,4 @@
-const cacheName='dapa-start-v6';
+const cacheName='dapa-start-v7';
 const assets=['./checklist/','./talk/','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
  const cache=await caches.open(cacheName);
  try{
- const response=await fetch(event.request);
+ const response=await fetch(event.request,{cache:"no-cache"});
  if(response.ok)await cache.put(event.request,response.clone());
  return response;
  }catch(error){return await cache.match(event.request)||Response.error()}
