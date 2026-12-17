@@ -30,11 +30,8 @@
 @media(max-width:940px){.gift{height:clamp(130px,29svh,300px);width:100%;background-position:center 55%}.note{padding:8px 17px 20px}.note h1{font-size:clamp(21px,5.8vw,28px);margin:9px 0 13px}.questions>div{padding:10px;gap:7px;font-size:clamp(13px,3.6vw,16px)}.signoff{font-size:13px}.note .promise{margin:12px 0 4px}.track{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.track{display:none}dialog[open]{animation:none}}
 .brand{width:106px}nav strong{margin-right:auto}.controls button{max-width:300px;text-align:center}.controls{justify-content:center}
-#board{margin-top:20px;padding:22px;background:white;border-radius:22px}
-#board form{margin-top:12px}#board input{background:#f4f6fa;margin:5px 0 10px}#board label{font-weight:600}
-#board summary{cursor:pointer;font-weight:700;color:#175ece;padding:12px 0}
-#board .row{flex-wrap:wrap}.post{padding:14px 0;border-top:1px solid #e6ebf3;overflow-wrap:anywhere}.post p{margin:4px 0}
-@media(max-width:760px){nav{height:auto;min-height:60px;flex-wrap:wrap;padding:9px;gap:6px}.brand{width:clamp(64px,20vw,90px)}nav strong{font-size:14px}nav button{padding:5px;font-size:12px}#board{padding:16px}}
+@media(max-width:760px){nav{height:auto;min-height:60px;flex-wrap:wrap;padding:9px;gap:6px}.brand{width:clamp(64px,20vw,90px)}nav strong{font-size:14px}nav button{padding:5px;font-size:12px}}
+main{display:block;max-width:610px;margin:4vh auto}aside{position:static}article{padding:30px}article svg{width:26%;max-width:130px;top:15%;right:5%}article h1{font-size:clamp(26px,5vw,35px);margin:10px 0}article p{font-size:14px}.entry{display:flex;align-items:center;gap:16px;margin-top:16px;background:white;border-radius:22px;padding:25px 20px;text-decoration:none;color:#1c2b43;box-shadow:0 6px 24px #1b428009;transition:transform .2s}.entry:hover{transform:translateY(-3px)}.entry i{background:#edf4ff;color:#2271ed;border-radius:16px;padding:12px;display:flex}.entry svg{width:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.mint i{background:#dcf9ef;color:#008566}.entry small{display:block;margin-top:4px}.entry span{font-size:14px;color:#586778}.entry:after{content:'›';font-size:25px;color:#8995a5;margin-left:auto}footer{text-align:center}footer button{background:transparent}@media(max-width:500px){main{margin-top:6px}.entry{padding:20px 12px;gap:10px}.entry strong{font-size:16px}.entry i{padding:9px}article{padding:20px}article p{font-size:13px}}
 </style>
 <dialog id="welcome" aria-labelledby="hello"><div class="letter">
 <div class="gift" role="img" aria-label="아침 햇살 아래 손편지와 신분증이 담긴 파란 선물 상자"></div>
@@ -51,185 +48,15 @@
 <div class="controls"><button onclick="finishWelcome()">바로 시작하기</button></div>
 <div class="track"><div></div></div>
 </div></div></dialog>
-<header><nav><img class="brand" alt="방위사업청" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNS4wLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4yIiBiYXNlUHJvZmlsZT0idGlueSIgaWQ9IuugiOydtOyWtF8xIg0KCSB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDIwNDggNjU4Ljg4Ig0KCSBvdmVyZmxvdz0idmlzaWJsZSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTY0MS4wMjAxLDMzNi4wOTg4YzAsMTMxLjIwMzEtMTA2LjM3MTgsMjM3LjU2NTUtMjM3LjU2NTUsMjM3LjU2NTUNCgkJCWMtMTMxLjIwNjMsMC0yMzcuNTY1NS0xMDYuMzYyMy0yMzcuNTY1NS0yMzcuNTY1NWMwLTEzMS4xOTY4LDEwNi4zNTkyLTIzNy41NTkxLDIzNy41NjU1LTIzNy41NTkxDQoJCQlDNTM0LjY0ODMsOTguNTM5Niw2NDEuMDIwMSwyMDQuOTAyLDY0MS4wMjAxLDMzNi4wOTg4eiIvPg0KCQk8Zz4NCgkJCTxnPg0KCQkJCTxnPg0KCQkJCQk8Zz4NCgkJCQkJCTxnPg0KCQkJCQkJCTxnPg0KCQkJCQkJCQk8cGF0aCBmaWxsPSIjMDAzNzY0IiBkPSJNNTE0Ljk1NzUsMzE5LjU0MDRjLTM3Ljc4NzItMjUuNjgwOS04Ni4xNjQ4LTE1LjIyMzQtMTExLjYwMTYsMjMuMzg4OA0KCQkJCQkJCQkJYy0yMS4xNTgsMzIuMjczNC01My4xODE1LDM2LjI4OS02NS41MTY4LDM2LjI4OWMtNDAuNDU5NiwwLTY4LjA2NTItMjguNDM5NC03Ni4yNzA0LTU3Ljg1MTkNCgkJCQkJCQkJCWMwLDAtMC40MDExLTEuNDg5My0wLjUwNjEtMS44MjU5Yy0zLjIyNTQtMTIuMjk0OC00LjA0MDktMTguMTMzOC00LjA0MDktMzEuMTc5NQ0KCQkJCQkJCQkJYzAtNzAuMjk4Niw3Mi4xODMzLTE0OC42MDgsMTc2LjA1ODYtMTQ4LjYwOGMxMDYuNDE4MSwwLDE2Ny4zMjI2LDgxLjAwOTEsMTgzLjA1OTIsMTI2LjA0NDMNCgkJCQkJCQkJCWMtMC4zMTUxLTAuODQ2NS0wLjU3MTQtMS42LTAuODI3Ni0yLjM5NGMtMzAuMTkxMy04OC4wNzExLTExMy42OTM4LTE1MS4zNzI4LTIxMi4wNjEtMTUxLjM3MjgNCgkJCQkJCQkJCWMtMTIzLjY4MDYsMC0yMjQuMDA5OCwxMDAuMjc2Ni0yMjQuMDA5OCwyMjQuMDYyM2MwLDExMC42MTY2LDc5Ljc4MjMsMjA1LjI5MjUsMTkwLjQ3MjksMjA1LjI5MjUNCgkJCQkJCQkJCWM4OC4yMzgxLDAsMTQ3LjU2MzUtNDkuNDcxMSwxNzQuNzM2OS0xMTcuNjg0NkM1NTkuMzkzNSwzODYuMzc2Myw1NDguODQwNSwzNDIuNTUyMSw1MTQuOTU3NSwzMTkuNTQwNHoiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQkJPGc+DQoJCQkJCQkJCTxwYXRoIGZpbGw9IiNFNDAzMkUiIGQ9Ik02MTcuNTExMiwyNzAuMTQ2N2MtMTMuMTI2Mi00My45MzQ5LTc0LjQyMy0xMzAuMzkzOS0xODQuNDMwOC0xMzAuMzkzOQ0KCQkJCQkJCQkJYy0xMDMuODc1MywwLTE3Ni4wNTg2LDc4LjMwOTUtMTc2LjA1ODYsMTQ4LjYwOGMwLDEzLjA0NTgsMC44MTU1LDE4Ljg4NDgsNC4wNDA5LDMxLjE3OTUNCgkJCQkJCQkJCWMtMS4zNTAxLTUuMzg0Ny0yLjAzOTEtMTAuNzQ0MS0yLjAzOTEtMTUuOTg2NWMwLTczLjIzMzUsNzMuMzA3Ni0xMjMuOTYyMSwxNDguNjc1OC0xMjMuOTYyMQ0KCQkJCQkJCQkJYzEwMi4wNTMyLDAsMTg0Ljc2MSw4Mi43MTEsMTg0Ljc2MSwxODQuNzIxMmMwLDc5Ljk2NDYtNDYuMDI5NywxNDkuMjI4Ni0xMTIuODc0NSwxODIuNDc1djAuMDYxOA0KCQkJCQkJCQkJYzg2LjIwMjEtMzEuMjE5OCwxNDcuNzU4My0xMTMuNzk1MywxNDcuNzU4My0yMTAuNzU3M0M2MjcuMzQ0MiwzMTMuMTQyOCw2MjQuMjY3NSwyOTIuOTAyMiw2MTcuNTExMiwyNzAuMTQ2N3oiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQk8L2c+DQoJCQkJCTwvZz4NCgkJCQk8L2c+DQoJCQk8L2c+DQoJCTwvZz4NCgk8L2c+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik04NTEuNjY0NywzMzcuNDk0NEg3MzUuMTM4MlYyMjguOTQxaDI3LjUyNXYyOS4zMjU4aDYxLjk5MjdWMjI4Ljk0MWgyNy4wMDg3VjMzNy40OTQ0eg0KCQkJIE04MjQuNjU1OSwyODEuNjc0MWgtNjEuOTkyN3YzMi42NjkxaDYxLjk5MjdWMjgxLjY3NDF6IE05MDQuMzk3Nyw0MDAuNTE3NmMwLDcuNTQ4Ni0xLjU0MjUsMTQuNjIyNC00LjYyOTgsMjEuMjIxNA0KCQkJYy0zLjA4NTEsNi42MDEyLTcuMjAyOSwxMi4zODg1LTEyLjM0NjksMTcuMzY0Yy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODQsMTEuODMyNw0KCQkJYy03LjExOTgsMi45MTQ0LTE0LjYyMjQsNC4zNzM4LTIyLjUwNzksNC4zNzM4Yy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzgNCgkJCWMtNy4yMDI5LTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3OTctMTEuODMyN2MtNS4xNDQtNC45NzU1LTkuMjU5Ni0xMC43NjI4LTEyLjM0NjktMTcuMzY0DQoJCQljLTMuMDg3My02LjU5OS00LjYyOTgtMTMuNjcyOC00LjYyOTgtMjEuMjIxNGMwLTcuNTQ0MiwxLjU0MjUtMTQuNjYxOCw0LjYyOTgtMjEuMzUwNXM3LjIwMjktMTIuNTE1NCwxMi4zNDY5LTE3LjQ5MDkNCgkJCWM1LjMxNDctNC45NzMzLDExLjU3NjctOC45MTYxLDE4Ljc3OTctMTEuODMyN2M3LjIwMjktMi45MTQ0LDE0Ljc0NzEtNC4zNzM4LDIyLjYzNzEtNC4zNzM4DQoJCQljNy44ODU2LDAsMTUuMzg4MiwxLjQ1OTQsMjIuNTA3OSw0LjM3MzhjNy4xMTMyLDIuOTE2NiwxMy4zMzE1LDYuODU5NCwxOC42NDg0LDExLjgzMjcNCgkJCWM1LjE0NCw0Ljk3NTUsOS4yNjE4LDEwLjgwMjIsMTIuMzQ2OSwxNy40OTA5QzkwMi44NTUyLDM4NS44NTU4LDkwNC4zOTc3LDM5Mi45NzM0LDkwNC4zOTc3LDQwMC41MTc2eiBNODc3LjEzMDksNDAwLjI1OTUNCgkJCWMwLTguMzk5Ny0zLjA4NTEtMTUuNjQ2NC05LjI1OTYtMjEuNzM1NmMtNi4xNzI0LTYuMDg0OC0xMy40NjUtOS4xMzA1LTIxLjg2NDctOS4xMzA1Yy04LjQwNDIsMC0xNS42NTA4LDMuMDQ1Ny0yMS43MzU3LDkuMTMwNQ0KCQkJYy02LjA4OTIsNi4wODkyLTkuMTMyNywxMy4zMzU5LTkuMTMyNywyMS43MzU2YzAsOC40MDYzLDMuMDQzNSwxNS42MDcsOS4xMzI3LDIxLjYwODcNCgkJCWM2LjA4NDgsNi4wMDE3LDEzLjMzMTUsOS4wMDM2LDIxLjczNTcsOS4wMDM2YzguMzk5NywwLDE1LjY5MjMtMy4wMDE5LDIxLjg2NDctOS4wMDM2DQoJCQlDODc0LjA0NTgsNDE1Ljg2NjUsODc3LjEzMDksNDA4LjY2NTgsODc3LjEzMDksNDAwLjI1OTV6IE05MTUuNzE2MiwzNDIuODk2NmgtMjcuNzgxMVYyMjQuMDU1MmgyNy43ODExdjQzLjk4NTRoMzIuMTU0OXYyNy41MjUxDQoJCQloLTMyLjE1NDlWMzQyLjg5NjZ6Ii8+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik0xMTE2LjYxNDMsMzgwLjE5NTVoLTYxLjczNjd2NjAuNzA4M2gtMjcuNzgxdi02MC43MDgzaC01OS40MjE4di0yNC42OTM4aDE0OC45Mzk1VjM4MC4xOTU1eg0KCQkJIE0xMTAxLjE4MDIsMjg0Ljc2MTRjMCw3LjcxNzEtMS41ODYzLDE1LjAwOTctNC43NTg5LDIxLjg2NDdjLTMuMTc0OCw2Ljg2MTYtNy41MDI3LDEyLjg2MzMtMTIuOTkwMiwxOC4wMDczDQoJCQljLTUuNDg5Niw1LjE0NC0xMS45MjAyLDkuMjIwMi0xOS4yOTE2LDEyLjIxNzhjLTcuMzc1NywzLjAwNDEtMTUuMTc4MSw0LjUwMjktMjMuNDA5NCw0LjUwMjkNCgkJCWMtOC4yMzEyLDAtMTYuMDM1OS0xLjQ5ODgtMjMuNDA3Mi00LjUwMjljLTcuMzc1OC0yLjk5NzYtMTMuODA2My03LjA3MzgtMTkuMjkzOC0xMi4yMTc4DQoJCQljLTUuNDg5Ny01LjE0NC05LjgxNzYtMTEuMTQ1Ny0xMi45OTAyLTE4LjAwNzNjLTMuMTc0OC02Ljg1NS00Ljc1ODktMTQuMTQ3Ni00Ljc1ODktMjEuODY0Nw0KCQkJYzAtNy43MTcxLDEuNTg0MS0xNS4wMDMxLDQuNzU4OS0yMS44NjQ3YzMuMTcyNi02Ljg1NzIsNy41MDA1LTEyLjg2MTEsMTIuOTkwMi0xOC4wMDUxYzUuNDg3NS01LjE0NjIsMTEuOTE4LTkuMjE4LDE5LjI5MzgtMTIuMjINCgkJCWM3LjM3MTMtMi45OTc2LDE1LjE3Ni00LjUwMDcsMjMuNDA3Mi00LjUwMDdjOC4yMzEzLDAsMTYuMDMzNywxLjUwMzIsMjMuNDA5NCw0LjUwMDdjNy4zNzE1LDMuMDAxOSwxMy44MDIsNy4wNzM4LDE5LjI5MTYsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE0NzksMTIuOTkwMiwxOC4wMDUxQzEwOTkuNTkzOSwyNjkuNzU4MiwxMTAxLjE4MDIsMjc3LjA0NDMsMTEwMS4xODAyLDI4NC43NjE0eiBNMTA3My45MTMyLDI4NC43NjE0DQoJCQljMC04LjkxMzktMy4yNjAxLTE2LjU5MTYtOS43NzM4LTIzLjAyMjJjLTYuNTIwMy02LjQzMDUtMTQuMzIwNC05LjY0NjktMjMuNDA5NC05LjY0NjljLTkuMDkxMiwwLTE2Ljg0NzYsMy4yMTY0LTIzLjI4MDMsOS42NDY5DQoJCQljLTYuNDMwNSw2LjQzMDUtOS42NDQ3LDE0LjEwODItOS42NDQ3LDIzLjAyMjJjMCw4LjkyMDUsMy4yMTQyLDE2LjU5MTYsOS42NDQ3LDIzLjAyMjINCgkJCWM2LjQzMjcsNi40MzI3LDE0LjE4OTEsOS42NDY5LDIzLjI4MDMsOS42NDY5YzkuMDg5LDAsMTYuODg5Mi0zLjIxNDIsMjMuNDA5NC05LjY0NjkNCgkJCUMxMDcwLjY1MzEsMzAxLjM1MywxMDczLjkxMzIsMjkzLjY4MTksMTA3My45MTMyLDI4NC43NjE0eiBNMTEzNC4zNjM0LDIyNC4wNTUyaDI3Ljc4MXYyMjQuMDUxNWgtMjcuNzgxVjIyNC4wNTUyeiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTI2Ni4wNjU4LDIyNS41OTc4bDczLjMxMTMsMTgxLjA5NDRsLTI0LjY5MzgsMTAuODAyMmwtNDguNjE3NC0xMjIuOTU3bC00OC4xMDMzLDEyNC43NTc3DQoJCQlsLTI1LjIxMDEtMTEuMDYwNEwxMjY2LjA2NTgsMjI1LjU5Nzh6IE0xMzg0LjkwNjEsNDQ4LjEwNjdoLTI3Ljc4VjIyNC4wNTUyaDI3Ljc4djg2LjQzMDVoMzIuMTU0OXYyNy43ODExaC0zMi4xNTQ5VjQ0OC4xMDY3eiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTU2My42ODM1LDI4Mi43MDQ2YzAsNy44OS0xLjU4ODUsMTUuMjY1Ny00Ljc1ODksMjIuMTIwN2MtMy4xNzcsNi44NjE2LTcuNTA0OSwxMi44NjMzLTEyLjk5MjQsMTguMDA3Mw0KCQkJYy01LjMxNjgsNS4xNDQtMTEuNjE4Myw5LjIyMDItMTguOTA2NSwxMi4yMTc4Yy03LjI5MDQsMy4wMDQxLTE1LjA0NjksNC41MDI5LTIzLjI3ODIsNC41MDI5DQoJCQljLTguMjMxMiwwLTE1Ljk5NDMtMS40OTg4LTIzLjI4MDMtNC41MDI5Yy03LjI5MDUtMi45OTc2LTEzLjU5NDEtNy4wNzM4LTE4LjkwNjYtMTIuMjE3OA0KCQkJYy01LjQ5MTgtNS4xNDQtOS44MTk3LTExLjE0NTctMTIuOTkwMS0xOC4wMDczYy0zLjE3Ny02Ljg1NS00Ljc1ODktMTQuMjMwOC00Ljc1ODktMjIuMTIwNw0KCQkJYzAtNy44ODU2LDEuNTgxOS0xNS4zMDUxLDQuNzU4OS0yMi4yNTJjMy4xNzA0LTYuOTQ0Nyw3LjQ5ODMtMTIuOTkwMiwxMi45OTAxLTE4LjEzNDJjNS4zMTI1LTUuMTQ0LDExLjYxNjEtOS4yMTU5LDE4LjkwNjYtMTIuMjINCgkJCWM3LjI4Ni0yLjk5NzYsMTUuMDQ5MS00LjUwMDcsMjMuMjgwMy00LjUwMDdjOC4yMzEzLDAsMTUuOTg3OCwxLjUwMzIsMjMuMjc4Miw0LjUwMDdjNy4yODgyLDMuMDA0MSwxMy41ODk3LDcuMDc2LDE4LjkwNjUsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE4OTUsMTIuOTkyNCwxOC4xMzQyQzE1NjIuMDk1LDI2Ny4zOTk2LDE1NjMuNjgzNSwyNzQuODE5MSwxNTYzLjY4MzUsMjgyLjcwNDZ6IE0xNDU4LjczMTQsMzQ5LjA3MTENCgkJCWgyNy4yNjd2MjEuMDkyM2gxMjAuOTAwM3YtMjEuMDkyM2gyNy4yNjY4djk0LjY2MTdoLTE3NS40MzQxVjM0OS4wNzExeiBNMTUzNi45MzA3LDI4Mi43MDQ2DQoJCQljMC05LjA4OS0zLjIxNjMtMTYuODg5Mi05LjY0NjktMjMuNDA5NGMtNi40MzA1LTYuNTEzNy0xNC4xOTE0LTkuNzczOC0yMy4yODA0LTkuNzczOGMtOS4wOTExLDAtMTYuODkzNiwzLjI2MDEtMjMuNDA3Miw5Ljc3MzgNCgkJCWMtNi41MjAzLDYuNTIwMi05Ljc3NiwxNC4zMjA1LTkuNzc2LDIzLjQwOTRjMCw5LjA5MTIsMy4yNTU3LDE2Ljg0NzYsOS43NzYsMjMuMjc4MmM2LjUxMzcsNi40MzI3LDE0LjMxNjIsOS42NDY5LDIzLjQwNzIsOS42NDY5DQoJCQljOS4wODksMCwxNi44NDk5LTMuMjE0MiwyMy4yODA0LTkuNjQ2OUMxNTMzLjcxNDQsMjk5LjU1MjIsMTUzNi45MzA3LDI5MS43OTU4LDE1MzYuOTMwNywyODIuNzA0NnogTTE2MDYuODk4NywzOTIuODAwNg0KCQkJaC0xMjAuOTAwM3YyNy43ODExaDEyMC45MDAzVjM5Mi44MDA2eiBNMTU3MC44ODQyLDI3MC42MTM3aDM1LjUwMDR2LTQ2LjU1ODVoMjcuNzgxdjExOC41ODU0aC0yNy43ODF2LTQ3LjU4OTFoLTM1LjUwMDRWMjcwLjYxMzcNCgkJCXoiLz4NCgkJPHBhdGggZmlsbD0iIzU3NTc1NyIgZD0iTTE2NzAuOTQzNywyNjYuNzU2M3YtMjMuNDA5NGg1Mi40Nzcxdi0yMS44NjQ3aDI5LjU4MTh2MjEuODY0N2g0OS45MDM5djIzLjQwOTRoLTU0LjAxOTVsNTYuMDc2Myw1Ny4xMDQ3DQoJCQlsLTE4LjUxOTMsMTcuMjM0OWwtNDguMzYxNS01MC4xNTk5bC00Ny41ODksNTQuMjc1NmwtMTkuMDM1Ni0xNy43NDkxbDU2LjA3ODUtNjAuNzA2MUgxNjcwLjk0Mzd6IE0xODQ5LjcyMzEsNDAwLjUxNzYNCgkJCWMwLDcuNTQ4Ni0xLjU0NDcsMTQuNjIyNC00LjYyOTgsMjEuMjIxNGMtMy4wODczLDYuNjAxMi03LjIwMjksMTIuMzg4NS0xMi4zNDkxLDE3LjM2NA0KCQkJYy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODMsMTEuODMyN2MtNy4xMTc2LDIuOTE0NC0xNC42MjI0LDQuMzczOC0yMi41MDc5LDQuMzczOA0KCQkJYy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzhjLTcuMjAzLTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3NzUtMTEuODMyNw0KCQkJYy01LjE0NjItNC45NzU1LTkuMjYxOC0xMC43NjI4LTEyLjM0NjktMTcuMzY0Yy0zLjA4NzMtNi41OTktNC42MzItMTMuNjcyOC00LjYzMi0yMS4yMjE0YzAtNy41NDQyLDEuNTQ0Ny0xNC42NjE4LDQuNjMyLTIxLjM1MDUNCgkJCWMzLjA4NTEtNi42ODg3LDcuMjAwNy0xMi41MTU0LDEyLjM0NjktMTcuNDkwOWM1LjMxMjUtNC45NzMzLDExLjU3NDUtOC45MTYxLDE4Ljc3NzUtMTEuODMyNw0KCQkJYzcuMjAyOS0yLjkxNDQsMTQuNzQ3MS00LjM3MzgsMjIuNjM3MS00LjM3MzhjNy44ODU1LDAsMTUuMzkwNCwxLjQ1OTQsMjIuNTA3OSw0LjM3MzgNCgkJCWM3LjExMzIsMi45MTY2LDEzLjMzMTUsNi44NTk0LDE4LjY0ODMsMTEuODMyN2M1LjE0NjIsNC45NzU1LDkuMjYxOCwxMC44MDIyLDEyLjM0OTEsMTcuNDkwOQ0KCQkJQzE4NDguMTc4NSwzODUuODU1OCwxODQ5LjcyMzEsMzkyLjk3MzQsMTg0OS43MjMxLDQwMC41MTc2eiBNMTgyMi40NTYzLDQwMC4yNTk1YzAtOC4zOTk3LTMuMDg3My0xNS42NDY0LTkuMjYxOC0yMS43MzU2DQoJCQljLTYuMTcyNC02LjA4NDgtMTMuNDYyOC05LjEzMDUtMjEuODY0Ni05LjEzMDVjLTguNDA0MiwwLTE1LjY1MDksMy4wNDU3LTIxLjczNTcsOS4xMzA1DQoJCQljLTYuMDg5MSw2LjA4OTItOS4xMzI3LDEzLjMzNTktOS4xMzI3LDIxLjczNTZjMCw4LjQwNjMsMy4wNDM2LDE1LjYwNyw5LjEzMjcsMjEuNjA4Nw0KCQkJYzYuMDg0OCw2LjAwMTcsMTMuMzMxNSw5LjAwMzYsMjEuNzM1Nyw5LjAwMzZjOC40MDE5LDAsMTUuNjkyMy0zLjAwMTksMjEuODY0Ni05LjAwMzYNCgkJCUMxODE5LjM2OSw0MTUuODY2NSwxODIyLjQ1NjMsNDA4LjY2NTgsMTgyMi40NTYzLDQwMC4yNTk1eiBNMTg0MC45Nzc4LDM0OS4zMjcxdi01MC45MzIzaC0zOS4xMDE4di0yMy45MjE0aDM5LjEwMTh2LTUwLjQxODENCgkJCWgyNy43ODF2MTI1LjI3MTlIMTg0MC45Nzc4eiIvPg0KCTwvZz4NCjwvZz4NCjwvc3ZnPg0K"><strong><em>DAPA</em> START　<small>방위사업청 전입 안내 · 시범판</small></strong><div class="row"><button onclick="directory()">부서별 연락처</button><button onclick="help()">이용 안내</button></div></nav></header>
+<header><nav><img class="brand" alt="방위사업청" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNS4wLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4yIiBiYXNlUHJvZmlsZT0idGlueSIgaWQ9IuugiOydtOyWtF8xIg0KCSB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDIwNDggNjU4Ljg4Ig0KCSBvdmVyZmxvdz0idmlzaWJsZSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTY0MS4wMjAxLDMzNi4wOTg4YzAsMTMxLjIwMzEtMTA2LjM3MTgsMjM3LjU2NTUtMjM3LjU2NTUsMjM3LjU2NTUNCgkJCWMtMTMxLjIwNjMsMC0yMzcuNTY1NS0xMDYuMzYyMy0yMzcuNTY1NS0yMzcuNTY1NWMwLTEzMS4xOTY4LDEwNi4zNTkyLTIzNy41NTkxLDIzNy41NjU1LTIzNy41NTkxDQoJCQlDNTM0LjY0ODMsOTguNTM5Niw2NDEuMDIwMSwyMDQuOTAyLDY0MS4wMjAxLDMzNi4wOTg4eiIvPg0KCQk8Zz4NCgkJCTxnPg0KCQkJCTxnPg0KCQkJCQk8Zz4NCgkJCQkJCTxnPg0KCQkJCQkJCTxnPg0KCQkJCQkJCQk8cGF0aCBmaWxsPSIjMDAzNzY0IiBkPSJNNTE0Ljk1NzUsMzE5LjU0MDRjLTM3Ljc4NzItMjUuNjgwOS04Ni4xNjQ4LTE1LjIyMzQtMTExLjYwMTYsMjMuMzg4OA0KCQkJCQkJCQkJYy0yMS4xNTgsMzIuMjczNC01My4xODE1LDM2LjI4OS02NS41MTY4LDM2LjI4OWMtNDAuNDU5NiwwLTY4LjA2NTItMjguNDM5NC03Ni4yNzA0LTU3Ljg1MTkNCgkJCQkJCQkJCWMwLDAtMC40MDExLTEuNDg5My0wLjUwNjEtMS44MjU5Yy0zLjIyNTQtMTIuMjk0OC00LjA0MDktMTguMTMzOC00LjA0MDktMzEuMTc5NQ0KCQkJCQkJCQkJYzAtNzAuMjk4Niw3Mi4xODMzLTE0OC42MDgsMTc2LjA1ODYtMTQ4LjYwOGMxMDYuNDE4MSwwLDE2Ny4zMjI2LDgxLjAwOTEsMTgzLjA1OTIsMTI2LjA0NDMNCgkJCQkJCQkJCWMtMC4zMTUxLTAuODQ2NS0wLjU3MTQtMS42LTAuODI3Ni0yLjM5NGMtMzAuMTkxMy04OC4wNzExLTExMy42OTM4LTE1MS4zNzI4LTIxMi4wNjEtMTUxLjM3MjgNCgkJCQkJCQkJCWMtMTIzLjY4MDYsMC0yMjQuMDA5OCwxMDAuMjc2Ni0yMjQuMDA5OCwyMjQuMDYyM2MwLDExMC42MTY2LDc5Ljc4MjMsMjA1LjI5MjUsMTkwLjQ3MjksMjA1LjI5MjUNCgkJCQkJCQkJCWM4OC4yMzgxLDAsMTQ3LjU2MzUtNDkuNDcxMSwxNzQuNzM2OS0xMTcuNjg0NkM1NTkuMzkzNSwzODYuMzc2Myw1NDguODQwNSwzNDIuNTUyMSw1MTQuOTU3NSwzMTkuNTQwNHoiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQkJPGc+DQoJCQkJCQkJCTxwYXRoIGZpbGw9IiNFNDAzMkUiIGQ9Ik02MTcuNTExMiwyNzAuMTQ2N2MtMTMuMTI2Mi00My45MzQ5LTc0LjQyMy0xMzAuMzkzOS0xODQuNDMwOC0xMzAuMzkzOQ0KCQkJCQkJCQkJYy0xMDMuODc1MywwLTE3Ni4wNTg2LDc4LjMwOTUtMTc2LjA1ODYsMTQ4LjYwOGMwLDEzLjA0NTgsMC44MTU1LDE4Ljg4NDgsNC4wNDA5LDMxLjE3OTUNCgkJCQkJCQkJCWMtMS4zNTAxLTUuMzg0Ny0yLjAzOTEtMTAuNzQ0MS0yLjAzOTEtMTUuOTg2NWMwLTczLjIzMzUsNzMuMzA3Ni0xMjMuOTYyMSwxNDguNjc1OC0xMjMuOTYyMQ0KCQkJCQkJCQkJYzEwMi4wNTMyLDAsMTg0Ljc2MSw4Mi43MTEsMTg0Ljc2MSwxODQuNzIxMmMwLDc5Ljk2NDYtNDYuMDI5NywxNDkuMjI4Ni0xMTIuODc0NSwxODIuNDc1djAuMDYxOA0KCQkJCQkJCQkJYzg2LjIwMjEtMzEuMjE5OCwxNDcuNzU4My0xMTMuNzk1MywxNDcuNzU4My0yMTAuNzU3M0M2MjcuMzQ0MiwzMTMuMTQyOCw2MjQuMjY3NSwyOTIuOTAyMiw2MTcuNTExMiwyNzAuMTQ2N3oiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQk8L2c+DQoJCQkJCTwvZz4NCgkJCQk8L2c+DQoJCQk8L2c+DQoJCTwvZz4NCgk8L2c+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik04NTEuNjY0NywzMzcuNDk0NEg3MzUuMTM4MlYyMjguOTQxaDI3LjUyNXYyOS4zMjU4aDYxLjk5MjdWMjI4Ljk0MWgyNy4wMDg3VjMzNy40OTQ0eg0KCQkJIE04MjQuNjU1OSwyODEuNjc0MWgtNjEuOTkyN3YzMi42NjkxaDYxLjk5MjdWMjgxLjY3NDF6IE05MDQuMzk3Nyw0MDAuNTE3NmMwLDcuNTQ4Ni0xLjU0MjUsMTQuNjIyNC00LjYyOTgsMjEuMjIxNA0KCQkJYy0zLjA4NTEsNi42MDEyLTcuMjAyOSwxMi4zODg1LTEyLjM0NjksMTcuMzY0Yy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODQsMTEuODMyNw0KCQkJYy03LjExOTgsMi45MTQ0LTE0LjYyMjQsNC4zNzM4LTIyLjUwNzksNC4zNzM4Yy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzgNCgkJCWMtNy4yMDI5LTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3OTctMTEuODMyN2MtNS4xNDQtNC45NzU1LTkuMjU5Ni0xMC43NjI4LTEyLjM0NjktMTcuMzY0DQoJCQljLTMuMDg3My02LjU5OS00LjYyOTgtMTMuNjcyOC00LjYyOTgtMjEuMjIxNGMwLTcuNTQ0MiwxLjU0MjUtMTQuNjYxOCw0LjYyOTgtMjEuMzUwNXM3LjIwMjktMTIuNTE1NCwxMi4zNDY5LTE3LjQ5MDkNCgkJCWM1LjMxNDctNC45NzMzLDExLjU3NjctOC45MTYxLDE4Ljc3OTctMTEuODMyN2M3LjIwMjktMi45MTQ0LDE0Ljc0NzEtNC4zNzM4LDIyLjYzNzEtNC4zNzM4DQoJCQljNy44ODU2LDAsMTUuMzg4MiwxLjQ1OTQsMjIuNTA3OSw0LjM3MzhjNy4xMTMyLDIuOTE2NiwxMy4zMzE1LDYuODU5NCwxOC42NDg0LDExLjgzMjcNCgkJCWM1LjE0NCw0Ljk3NTUsOS4yNjE4LDEwLjgwMjIsMTIuMzQ2OSwxNy40OTA5QzkwMi44NTUyLDM4NS44NTU4LDkwNC4zOTc3LDM5Mi45NzM0LDkwNC4zOTc3LDQwMC41MTc2eiBNODc3LjEzMDksNDAwLjI1OTUNCgkJCWMwLTguMzk5Ny0zLjA4NTEtMTUuNjQ2NC05LjI1OTYtMjEuNzM1NmMtNi4xNzI0LTYuMDg0OC0xMy40NjUtOS4xMzA1LTIxLjg2NDctOS4xMzA1Yy04LjQwNDIsMC0xNS42NTA4LDMuMDQ1Ny0yMS43MzU3LDkuMTMwNQ0KCQkJYy02LjA4OTIsNi4wODkyLTkuMTMyNywxMy4zMzU5LTkuMTMyNywyMS43MzU2YzAsOC40MDYzLDMuMDQzNSwxNS42MDcsOS4xMzI3LDIxLjYwODcNCgkJCWM2LjA4NDgsNi4wMDE3LDEzLjMzMTUsOS4wMDM2LDIxLjczNTcsOS4wMDM2YzguMzk5NywwLDE1LjY5MjMtMy4wMDE5LDIxLjg2NDctOS4wMDM2DQoJCQlDODc0LjA0NTgsNDE1Ljg2NjUsODc3LjEzMDksNDA4LjY2NTgsODc3LjEzMDksNDAwLjI1OTV6IE05MTUuNzE2MiwzNDIuODk2NmgtMjcuNzgxMVYyMjQuMDU1MmgyNy43ODExdjQzLjk4NTRoMzIuMTU0OXYyNy41MjUxDQoJCQloLTMyLjE1NDlWMzQyLjg5NjZ6Ii8+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik0xMTE2LjYxNDMsMzgwLjE5NTVoLTYxLjczNjd2NjAuNzA4M2gtMjcuNzgxdi02MC43MDgzaC01OS40MjE4di0yNC42OTM4aDE0OC45Mzk1VjM4MC4xOTU1eg0KCQkJIE0xMTAxLjE4MDIsMjg0Ljc2MTRjMCw3LjcxNzEtMS41ODYzLDE1LjAwOTctNC43NTg5LDIxLjg2NDdjLTMuMTc0OCw2Ljg2MTYtNy41MDI3LDEyLjg2MzMtMTIuOTkwMiwxOC4wMDczDQoJCQljLTUuNDg5Niw1LjE0NC0xMS45MjAyLDkuMjIwMi0xOS4yOTE2LDEyLjIxNzhjLTcuMzc1NywzLjAwNDEtMTUuMTc4MSw0LjUwMjktMjMuNDA5NCw0LjUwMjkNCgkJCWMtOC4yMzEyLDAtMTYuMDM1OS0xLjQ5ODgtMjMuNDA3Mi00LjUwMjljLTcuMzc1OC0yLjk5NzYtMTMuODA2My03LjA3MzgtMTkuMjkzOC0xMi4yMTc4DQoJCQljLTUuNDg5Ny01LjE0NC05LjgxNzYtMTEuMTQ1Ny0xMi45OTAyLTE4LjAwNzNjLTMuMTc0OC02Ljg1NS00Ljc1ODktMTQuMTQ3Ni00Ljc1ODktMjEuODY0Nw0KCQkJYzAtNy43MTcxLDEuNTg0MS0xNS4wMDMxLDQuNzU4OS0yMS44NjQ3YzMuMTcyNi02Ljg1NzIsNy41MDA1LTEyLjg2MTEsMTIuOTkwMi0xOC4wMDUxYzUuNDg3NS01LjE0NjIsMTEuOTE4LTkuMjE4LDE5LjI5MzgtMTIuMjINCgkJCWM3LjM3MTMtMi45OTc2LDE1LjE3Ni00LjUwMDcsMjMuNDA3Mi00LjUwMDdjOC4yMzEzLDAsMTYuMDMzNywxLjUwMzIsMjMuNDA5NCw0LjUwMDdjNy4zNzE1LDMuMDAxOSwxMy44MDIsNy4wNzM4LDE5LjI5MTYsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE0NzksMTIuOTkwMiwxOC4wMDUxQzEwOTkuNTkzOSwyNjkuNzU4MiwxMTAxLjE4MDIsMjc3LjA0NDMsMTEwMS4xODAyLDI4NC43NjE0eiBNMTA3My45MTMyLDI4NC43NjE0DQoJCQljMC04LjkxMzktMy4yNjAxLTE2LjU5MTYtOS43NzM4LTIzLjAyMjJjLTYuNTIwMy02LjQzMDUtMTQuMzIwNC05LjY0NjktMjMuNDA5NC05LjY0NjljLTkuMDkxMiwwLTE2Ljg0NzYsMy4yMTY0LTIzLjI4MDMsOS42NDY5DQoJCQljLTYuNDMwNSw2LjQzMDUtOS42NDQ3LDE0LjEwODItOS42NDQ3LDIzLjAyMjJjMCw4LjkyMDUsMy4yMTQyLDE2LjU5MTYsOS42NDQ3LDIzLjAyMjINCgkJCWM2LjQzMjcsNi40MzI3LDE0LjE4OTEsOS42NDY5LDIzLjI4MDMsOS42NDY5YzkuMDg5LDAsMTYuODg5Mi0zLjIxNDIsMjMuNDA5NC05LjY0NjkNCgkJCUMxMDcwLjY1MzEsMzAxLjM1MywxMDczLjkxMzIsMjkzLjY4MTksMTA3My45MTMyLDI4NC43NjE0eiBNMTEzNC4zNjM0LDIyNC4wNTUyaDI3Ljc4MXYyMjQuMDUxNWgtMjcuNzgxVjIyNC4wNTUyeiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTI2Ni4wNjU4LDIyNS41OTc4bDczLjMxMTMsMTgxLjA5NDRsLTI0LjY5MzgsMTAuODAyMmwtNDguNjE3NC0xMjIuOTU3bC00OC4xMDMzLDEyNC43NTc3DQoJCQlsLTI1LjIxMDEtMTEuMDYwNEwxMjY2LjA2NTgsMjI1LjU5Nzh6IE0xMzg0LjkwNjEsNDQ4LjEwNjdoLTI3Ljc4VjIyNC4wNTUyaDI3Ljc4djg2LjQzMDVoMzIuMTU0OXYyNy43ODExaC0zMi4xNTQ5VjQ0OC4xMDY3eiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTU2My42ODM1LDI4Mi43MDQ2YzAsNy44OS0xLjU4ODUsMTUuMjY1Ny00Ljc1ODksMjIuMTIwN2MtMy4xNzcsNi44NjE2LTcuNTA0OSwxMi44NjMzLTEyLjk5MjQsMTguMDA3Mw0KCQkJYy01LjMxNjgsNS4xNDQtMTEuNjE4Myw5LjIyMDItMTguOTA2NSwxMi4yMTc4Yy03LjI5MDQsMy4wMDQxLTE1LjA0NjksNC41MDI5LTIzLjI3ODIsNC41MDI5DQoJCQljLTguMjMxMiwwLTE1Ljk5NDMtMS40OTg4LTIzLjI4MDMtNC41MDI5Yy03LjI5MDUtMi45OTc2LTEzLjU5NDEtNy4wNzM4LTE4LjkwNjYtMTIuMjE3OA0KCQkJYy01LjQ5MTgtNS4xNDQtOS44MTk3LTExLjE0NTctMTIuOTkwMS0xOC4wMDczYy0zLjE3Ny02Ljg1NS00Ljc1ODktMTQuMjMwOC00Ljc1ODktMjIuMTIwNw0KCQkJYzAtNy44ODU2LDEuNTgxOS0xNS4zMDUxLDQuNzU4OS0yMi4yNTJjMy4xNzA0LTYuOTQ0Nyw3LjQ5ODMtMTIuOTkwMiwxMi45OTAxLTE4LjEzNDJjNS4zMTI1LTUuMTQ0LDExLjYxNjEtOS4yMTU5LDE4LjkwNjYtMTIuMjINCgkJCWM3LjI4Ni0yLjk5NzYsMTUuMDQ5MS00LjUwMDcsMjMuMjgwMy00LjUwMDdjOC4yMzEzLDAsMTUuOTg3OCwxLjUwMzIsMjMuMjc4Miw0LjUwMDdjNy4yODgyLDMuMDA0MSwxMy41ODk3LDcuMDc2LDE4LjkwNjUsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE4OTUsMTIuOTkyNCwxOC4xMzQyQzE1NjIuMDk1LDI2Ny4zOTk2LDE1NjMuNjgzNSwyNzQuODE5MSwxNTYzLjY4MzUsMjgyLjcwNDZ6IE0xNDU4LjczMTQsMzQ5LjA3MTENCgkJCWgyNy4yNjd2MjEuMDkyM2gxMjAuOTAwM3YtMjEuMDkyM2gyNy4yNjY4djk0LjY2MTdoLTE3NS40MzQxVjM0OS4wNzExeiBNMTUzNi45MzA3LDI4Mi43MDQ2DQoJCQljMC05LjA4OS0zLjIxNjMtMTYuODg5Mi05LjY0NjktMjMuNDA5NGMtNi40MzA1LTYuNTEzNy0xNC4xOTE0LTkuNzczOC0yMy4yODA0LTkuNzczOGMtOS4wOTExLDAtMTYuODkzNiwzLjI2MDEtMjMuNDA3Miw5Ljc3MzgNCgkJCWMtNi41MjAzLDYuNTIwMi05Ljc3NiwxNC4zMjA1LTkuNzc2LDIzLjQwOTRjMCw5LjA5MTIsMy4yNTU3LDE2Ljg0NzYsOS43NzYsMjMuMjc4MmM2LjUxMzcsNi40MzI3LDE0LjMxNjIsOS42NDY5LDIzLjQwNzIsOS42NDY5DQoJCQljOS4wODksMCwxNi44NDk5LTMuMjE0MiwyMy4yODA0LTkuNjQ2OUMxNTMzLjcxNDQsMjk5LjU1MjIsMTUzNi45MzA3LDI5MS43OTU4LDE1MzYuOTMwNywyODIuNzA0NnogTTE2MDYuODk4NywzOTIuODAwNg0KCQkJaC0xMjAuOTAwM3YyNy43ODExaDEyMC45MDAzVjM5Mi44MDA2eiBNMTU3MC44ODQyLDI3MC42MTM3aDM1LjUwMDR2LTQ2LjU1ODVoMjcuNzgxdjExOC41ODU0aC0yNy43ODF2LTQ3LjU4OTFoLTM1LjUwMDRWMjcwLjYxMzcNCgkJCXoiLz4NCgkJPHBhdGggZmlsbD0iIzU3NTc1NyIgZD0iTTE2NzAuOTQzNywyNjYuNzU2M3YtMjMuNDA5NGg1Mi40Nzcxdi0yMS44NjQ3aDI5LjU4MTh2MjEuODY0N2g0OS45MDM5djIzLjQwOTRoLTU0LjAxOTVsNTYuMDc2Myw1Ny4xMDQ3DQoJCQlsLTE4LjUxOTMsMTcuMjM0OWwtNDguMzYxNS01MC4xNTk5bC00Ny41ODksNTQuMjc1NmwtMTkuMDM1Ni0xNy43NDkxbDU2LjA3ODUtNjAuNzA2MUgxNjcwLjk0Mzd6IE0xODQ5LjcyMzEsNDAwLjUxNzYNCgkJCWMwLDcuNTQ4Ni0xLjU0NDcsMTQuNjIyNC00LjYyOTgsMjEuMjIxNGMtMy4wODczLDYuNjAxMi03LjIwMjksMTIuMzg4NS0xMi4zNDkxLDE3LjM2NA0KCQkJYy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODMsMTEuODMyN2MtNy4xMTc2LDIuOTE0NC0xNC42MjI0LDQuMzczOC0yMi41MDc5LDQuMzczOA0KCQkJYy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzhjLTcuMjAzLTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3NzUtMTEuODMyNw0KCQkJYy01LjE0NjItNC45NzU1LTkuMjYxOC0xMC43NjI4LTEyLjM0NjktMTcuMzY0Yy0zLjA4NzMtNi41OTktNC42MzItMTMuNjcyOC00LjYzMi0yMS4yMjE0YzAtNy41NDQyLDEuNTQ0Ny0xNC42NjE4LDQuNjMyLTIxLjM1MDUNCgkJCWMzLjA4NTEtNi42ODg3LDcuMjAwNy0xMi41MTU0LDEyLjM0NjktMTcuNDkwOWM1LjMxMjUtNC45NzMzLDExLjU3NDUtOC45MTYxLDE4Ljc3NzUtMTEuODMyNw0KCQkJYzcuMjAyOS0yLjkxNDQsMTQuNzQ3MS00LjM3MzgsMjIuNjM3MS00LjM3MzhjNy44ODU1LDAsMTUuMzkwNCwxLjQ1OTQsMjIuNTA3OSw0LjM3MzgNCgkJCWM3LjExMzIsMi45MTY2LDEzLjMzMTUsNi44NTk0LDE4LjY0ODMsMTEuODMyN2M1LjE0NjIsNC45NzU1LDkuMjYxOCwxMC44MDIyLDEyLjM0OTEsMTcuNDkwOQ0KCQkJQzE4NDguMTc4NSwzODUuODU1OCwxODQ5LjcyMzEsMzkyLjk3MzQsMTg0OS43MjMxLDQwMC41MTc2eiBNMTgyMi40NTYzLDQwMC4yNTk1YzAtOC4zOTk3LTMuMDg3My0xNS42NDY0LTkuMjYxOC0yMS43MzU2DQoJCQljLTYuMTcyNC02LjA4NDgtMTMuNDYyOC05LjEzMDUtMjEuODY0Ni05LjEzMDVjLTguNDA0MiwwLTE1LjY1MDksMy4wNDU3LTIxLjczNTcsOS4xMzA1DQoJCQljLTYuMDg5MSw2LjA4OTItOS4xMzI3LDEzLjMzNTktOS4xMzI3LDIxLjczNTZjMCw4LjQwNjMsMy4wNDM2LDE1LjYwNyw5LjEzMjcsMjEuNjA4Nw0KCQkJYzYuMDg0OCw2LjAwMTcsMTMuMzMxNSw5LjAwMzYsMjEuNzM1Nyw5LjAwMzZjOC40MDE5LDAsMTUuNjkyMy0zLjAwMTksMjEuODY0Ni05LjAwMzYNCgkJCUMxODE5LjM2OSw0MTUuODY2NSwxODIyLjQ1NjMsNDA4LjY2NTgsMTgyMi40NTYzLDQwMC4yNTk1eiBNMTg0MC45Nzc4LDM0OS4zMjcxdi01MC45MzIzaC0zOS4xMDE4di0yMy45MjE0aDM5LjEwMTh2LTUwLjQxODENCgkJCWgyNy43ODF2MTI1LjI3MTlIMTg0MC45Nzc4eiIvPg0KCTwvZz4NCjwvZz4NCjwvc3ZnPg0K"><strong><em>DAPA</em> START　<small>방위사업청 전입 안내 · 시범판</small></strong></nav></header>
 <main><aside><article>웰컴 행정 키트
 <svg viewBox="0 0 100 110" aria-hidden="true"><rect x="15" y="15" width="68" height="85" rx="15" fill="#1554be"/><rect x="12" y="10" width="68" height="85" rx="14" fill="#d6ebff"/><rect x="17" y="10" width="63" height="80" rx="12" fill="white"/><rect x="32" y="3" width="33" height="14" rx="6" fill="#94ceff"/><path d="M29 34h35M29 47h27M29 60h14" stroke="#a7ccff" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="77" r="23" fill="#27d7ac"/><path d="m59 77 7 7 14-15" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h1>첫 출근을<br>환영해요!</h1><div class="flex"><span id="count"></span><strong id="pct"></strong></div><progress id="bar" aria-label="준비율"></progress><div id="tabs" class="tabs"></div></article>
-<div class="box"><h3>문의 부서별 보기</h3><div id="depart"></div><button class="soft" onclick="goBoard()">자유게시판 ↘</button></div></aside>
-<section><button class="soft wide" style="margin-bottom:10px" onclick="goBoard()">첫 출근 꿀팁 · 자유게시판으로 이동 ↓</button><input id="query" type="search" placeholder="포털, 인증서, 주차 등 검색" aria-label="행정 업무 검색"><div class="flex heading"><h2 id="title"></h2><select id="mobile" aria-label="문의 부서 선택"></select><button class="soft" id="group" onclick="grouped=!grouped;render()">부서별 정렬</button></div>
-<div class="sub" style="margin-bottom:12px">시범판 · 예상 문의처와 절차는 소속 부서 서무에게 확인해 주세요.</div><details class="book" style="background:white;border-radius:15px;padding:3px 16px;margin-bottom:12px"><summary>나에게 맞는 복지 혜택은 어디에 물어볼까요?</summary><p>운영지원과 행정복지팀에 공무원·군인별 맞춤형 복지 대상과 신청 방법을 문의해 보세요.</p><div class="phone">맞춤형 복지<a href="tel:0220796616">02-2079-6616</a></div><small>전입 전 이용하던 혜택이 이어지는지도 함께 확인하세요.</small></details><div id="list"></div>
-<div id="board">
-<div class="flex"><h2>자유게시판</h2><button class="soft" onclick="readTips()">새로고침</button></div>
-<p>신규 직원에게 첫 출근 꿀팁과 노하우를 전해 주세요.</p>
-<details id="writer"><summary>＋ 꿀팁 남기기</summary>
-<form id="tipForm">
-<label>제목<input id="tipTitle" maxlength="50" required placeholder="공무원증 신청 방법"></label>
-<label>내용 <small id="counter">0 / 15자</small><input id="tipBody" required placeholder="첫날 공무원증부터 신청!"></label>
-<p class="sub">공백 포함 15자까지 쓸 수 있어요. GitHub에서 최종 등록하면 계정명과 글이 누구에게나 공개돼요. 내부 정보나 개인정보는 적지 마세요.</p>
-<div class="row"><button type="button" class="soft" onclick="draftTip()">초안 저장</button><button class="primary">GitHub에서 등록 ↗</button></div>
-<small id="draftNote" role="status"></small></form></details>
-<div id="draft"></div>
-<div class="post"><small>예시</small><h3>공무원증 신청 방법</h3><p>첫날 공무원증부터 신청!</p></div>
-<div id="posts"></div><small id="boardStatus" role="status"></small>
-<p class="sub">공개 글은 제목을 눌러 GitHub에서 본인이 수정하거나 닫을 수 있어요. 제목의 [꿀팁] 표시는 유지해 주세요.</p>
-<a href="https://github.com/ai-studying-man/DAPA-START/issues" target="_blank" rel="noopener">공개 글 전체 보기 ↗</a></div>
-<footer><button class="soft" onclick="showWelcome()">환영 편지 다시 보기</button><br>방위사업청 전입 안내 · 비공식 시범 웹앱<br><p id="notice"></p>체크한 내용은 실제로 제출되지 않아요.　<a href="https://dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519" target="_blank" rel="noopener">방위사업청 조직도 ↗</a></footer></section></main>
-<dialog id="modal"></dialog>
+<h1>첫 출근을<br>환영해요!</h1><p>오늘 필요한 안내를 골라보세요.</p></article>
+<a href="./checklist/" class="entry"><i><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v4H9zM9 14l2 2 5-5"/></svg></i><div><strong>D-DAY 출근 체크리스트</strong><small>첫날 신청하고 등록할 6가지</small></div></a>
+<a href="./talk/" class="entry mint"><i><svg viewBox="0 0 24 24"><path d="M4 17a9 8 0 1 1 4 2l-5 2zM8 11h.1m4 0h.1m4 0h.1"/></svg></i><div><strong>DAPA톡톡 <span>(자유게시판)</span></strong><small>먼저 온 직원들의 꿀팁과 노하우</small></div></a>
+<footer><button onclick="showWelcome()">환영 편지 다시 보기</button><p>방위사업청 전입 안내 · 비공식 시범 웹앱</p></footer></aside></main>
 <script>
-const $=id=>document.getElementById(id),deps=['전체 부서','정보화데이터담당관','조직인사담당관','운영지원과 행정복지팀','운영지원과 비상기획보안팀','소속 부서 서무'],states=['시작 전','진행 중','완료','해당 없음'],key='dapaSix1'
-const tasks=[
- [
-  "포털 계정 신청",
-  1,
-  "업무포털 로그인 아이디",
-  "기존 계정 유무와 신규 발급 또는 소속 변경 여부를 확인해요.",
-  "서무에게 계정 신청 양식과 제출 경로를 받아 지정된 방법으로 요청해요.",
-  "승인 후 로그인해서 소속과 기본 메뉴를 확인해요."
- ],
- [
-  "공무원증 신청",
-  2,
-  "신분증 사진",
-  "신규 발급, 재발급, 기존 신분증 사용 중 어디에 해당하는지 확인해요. 군인은 별도 신분증 적용 여부를 물어보세요.",
-  "인사 담당자에게 신청 양식과 사진 규격을 확인하고 지정된 경로로 제출해요.",
-  "수령 후 별도의 청사 출입 등록이 필요한지 확인해요."
- ],
- [
-  "MPKI, GPKI 신청",
-  1,
-  "인증서 전자서명 군 행정",
-  "MPKI는 군 업무에서, GPKI는 행정 업무에서 본인 확인과 전자서명에 쓰여요. 사용하는 체계에 어떤 인증서가 필요한지 확인해요.",
-  "기존 인증서의 사용 가능 여부를 확인한 뒤 필요한 종류만 등록 담당자에게 발급 또는 변경 요청해요.",
-  "안내받은 공식 경로에서 발급받고 업무 체계에 로그인해 보세요."
- ],
- [
-  "주차등록",
-  3,
-  "차량 자동차 주차등록",
-  "근무 청사의 직원 차량 등록 대상과 이용 조건을 확인해요.",
-  "청사 주차 담당자에게 차량등록증 등 필요한 증빙과 제출 방법을 확인해 신청해요.",
-  "등록 결과와 이용 가능한 주차 구역을 확인해요."
- ],
- [
-  "청사 출입 등록(임시)",
-  4,
-  "임시출입증 청사",
-  "방문 전에 서무에게 임시 출입 신청 창구와 준비할 신분증을 확인해요.",
-  "근무 청사 안내에 따라 임시 출입을 신청하고 출입 가능 기간을 확인해요.",
-  "상시 출입으로 전환하는 방법과 임시증 반납 장소를 확인해요."
- ],
- [
-  "업무용 PC 관련",
-  5,
-  "컴퓨터 장비 전산",
-  "배정 좌석과 장비 지급 여부를 확인해요.",
-  "부서 장비 담당자에게 필요한 장비와 초기 설정 지원을 요청해요.",
-  "배정된 장비의 정상 작동 여부를 확인해요."
- ]
-]
-let data={},filter=0,dept=0,grouped=false
-try{if(!localStorage.getItem(key)){
- const old=JSON.parse(localStorage.getItem('dapaStartDemo1')||'{}')
- ;[0,4,null,3,5,6].forEach((n,i)=>{if(n!==null&&old[n])data[i]=old[n]})
- if(old[1]||old[2]){const pair=[old[1]?.s||0,old[2]?.s||0];data[2]={s:pair.every(s=>s>=2)?Math.min(...pair):pair.some(s=>s===1||s===2)?1:0,a:[]}}
-}else data=JSON.parse(localStorage.getItem(key));localStorage.setItem(key,JSON.stringify(data));$('notice').textContent='진행 상황은 이 브라우저에만 저장돼요.'}catch{$('notice').textContent='저장이 제한되어 창을 닫으면 기록이 사라져요.'}
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('notice').textContent='저장 실패 · 현재 화면에서만 유지돼요.'}render()}
-const state=i=>data[i]?.s||0,modal=$('modal'),paths=['M3 4h18v13H3zM8 21h8m-4-4v4','M14 10a6 6 0 1 0-4 4l2 2h3v3h3v2h3v-4zM7 7h.1','M3 21h18M6 21V3h12v18M9 21V7h6v14M12 14h1','M3 17v-6l3-6h12l3 6v6H3zM3 11h18M6 17v3m12-3v3M7 14h1m8 0h1','M2 5h20v15H2zM6 15q2-3 5 0M14 10h5m-5 4h4M10 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0','M3 12l6 6L21 5']
-paths[5]='M3 3h18v13H3zM7 21h10M12 16v5M7 8l2 2-2 2m5 0h4';paths[0]='M10 4h10v16H10M3 12h12M10 7l5 5-5 5';function icon(i){let c=['#2277ed','#7851d9','#078e86','#2377dc','#db7822','#168790'][Math.min(i,5)];return '<div class="icon" style="--fg:'+c+';--bg:'+c+'12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[[0,4,1,3,2,5][i]]+'"/></svg></div>'}
-function choose(d){dept=d;filter=0;$('query').value='';render()}
-$('mobile').innerHTML=deps.map((d,i)=>'<option value="'+i+'">'+d+'</option>').join('')
-$('mobile').onchange=e=>choose(+e.target.value)
-$('query').oninput=()=>{filter=dept=0;render()}
-function render(){
-let all=tasks.map((_,i)=>i),n=s=>all.filter(i=>state(i)==s).length,total=tasks.length-n(3),percent=total?Math.round(n(2)*100/total):0
-$('pct').textContent=percent+'%';$('bar').value=percent/100;$('count').textContent=total?n(2)+' / '+total+'건 준비 완료':'대상 업무 없음'
-$('tabs').innerHTML=['전체','진행 중','완료','제외'].map((x,i)=>'<button class="'+(i==filter?'on':'')+'" onclick="filter='+i+';dept=0;$(\'query\').value=\'\';render()">'+x+(i?' '+n(i):'')+'</button>').join('')
-$('depart').innerHTML=deps.map((d,i)=>'<button class="'+(i==dept?'on':'')+'" onclick="choose('+i+')">'+d+'<span>'+tasks.filter(t=>!i||t[1]==i).length+'</span></button>').join('')
-$('mobile').value=dept;$('group').textContent=grouped?'추천순':'부서별 정렬'
-let q=$('query').value.toLowerCase().replaceAll(' ','')
-let ids=all.filter(i=>(!filter||state(i)==filter)&&(!dept||tasks[i][1]==dept)&&[tasks[i][0],tasks[i][2],deps[tasks[i][1]]].join('').toLowerCase().replaceAll(' ','').includes(q))
-$('title').textContent=(q?'검색 결과':filter?['','진행 중','완료','제외'][filter]:dept?'부서 업무':'첫날 체크리스트')+' '+ids.length
-if(grouped)ids.sort((a,b)=>tasks[a][1]-tasks[b][1])
-$('list').innerHTML=ids.map((i,j)=>{let [name,d]=tasks[i];return (grouped&&(!j||tasks[ids[j-1]][1]!=d)?'<h3 class="dept">'+deps[d]+'</h3>':'')+'<button class="task" onclick="openTask('+i+')">'+icon(i)+'<span><strong>'+name+'</strong><small>'+deps[d]+(i===4?' · 업무 확인':' · 예상')+'</small></span><b class="s'+state(i)+'">'+states[state(i)]+'</b></button>'}).join('')||'<div class="box">표시할 항목이 없어요. <button class="soft" onclick="choose(0)">전체 보기</button></div>'
-}
-function head(title){return '<div class="flex"><em>DAPA START</em><button aria-label="닫기" onclick="modal.close()">✕</button></div><h2>'+title+'</h2>'}
-const teams=[
-['조직인사담당관 · 공무원인사팀','Z0001881690401',[['인사기록 · 호봉','6047'],['공무원 인사','4690'],['복무','6046']]],
-['조직인사담당관 · 군인사팀','Z0001901690401',[['육군 인사','6072'],['해군 인사','6077'],['공군 인사','6074'],['군인 복무','6076']]],
-['운영지원과 · 행정복지팀','Z0001821690207',[['시설 및 물품관리','6693'],['대전청사 행정복지','1872'],['맞춤형 복지','6616']]],
-['운영지원과 · 비상기획보안팀','Z0001831690207',[['출입 총괄','내선 6089 / 6626']]],
-['운영지원과 · 재무팀','Z0001811690207',[['공무원 급여','6664'],['군인 급여','6668'],['공무직 급여','6688']]]]
-const empURL='https://www.dapa.go.kr/dapa/emp/empSearch/empSearchView.do?menuSeq=3138'
-function contacts(i){
- const groups=({1:[0],3:[2],4:[3],5:[2]})[i]||(i===undefined?[0,1,2,3,4]:[])
- const note=i===undefined?'':(i===4?'담당 업무에 맞는 번호를 선택하세요.':groups.length?'관련 부서 번호예요. 이 신청의 전담 번호는 서무에게 확인하세요.':'전담 직통번호 미확인 · 소속 부서 서무에게 '+(tasks[i][1]===1?'전산 지원 창구':'업무 담당자')+'를 문의하세요.')
- return '<div class="book"><p>'+note+'</p><div class="hint"><strong>청 전화기에서 일반전화 걸기</strong><p>VoIP 전화기는 일반전화 발신이 제한될 수 있어요. 외선이 허용된 단말에서 <em>990</em>을 먼저 누른 뒤 일반전화 번호를 입력하세요.</p><small>예시 · 990 → 02-XXXX-XXXX<br>내선은 990 없이 눌러요. 휴대폰의 전화 버튼은 일반번호로 연결돼요. 단말별 설정은 서무에게 확인하세요.</small></div>'+
- groups.map(k=>{const [team,code,rows]=teams[k];return '<h3>'+team+'</h3>'+rows.map(([job,n])=>'<div class="phone">'+job+(n.startsWith('내선')?'<strong>'+n+'</strong>':'<a href="tel:022079'+n+'">02-2079-'+n+'</a>')+'</div>').join('')+'<small><a target="_blank" rel="noopener" href="'+empURL+'&userDeptCode='+code+'">공식 직원안내 ↗</a></small>'}).join('')+
- '<div class="phone">방위사업청 대표전화<a href="tel:15771118">1577-1118</a></div><small>연결 후 3번 · 평일 09~18시</small><a href="'+empURL+'" target="_blank" rel="noopener">직원 검색 ↗</a>　<a target="_blank" rel="noopener" href="https://www.dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519">조직도 ↗</a><small>2026.12.17 공개 자료 기준 · 변경된 번호는 공식 직원안내에서 확인하세요.</small></div>'
-}
-function directory(){modal.innerHTML=head('부서별 연락처')+contacts();modal.showModal();modal.scrollTop=0}
-function openTask(i){let [name,d,t,...steps]=tasks[i],a=data[i]?.a||[]
-modal.innerHTML=head(name)+'<p>'+(i===4?'공개 업무 확인':'예상 문의처')+' · '+deps[d]+'</p><details class="book"><summary>담당 연락처 · 청 전화 사용법</summary>'+contacts(i)+'</details><h3>이 순서로 확인해 보세요</h3><p>예시 절차예요. 실제 신청은 공식 창구에서 진행해 주세요.</p>'+steps.map((s,j)=>'<button class="step" aria-pressed="'+a.includes(j)+'" onclick="toggle('+i+','+j+')"><i>'+(a.includes(j)?'✓':j+1)+'</i>'+s+'</button>').join('')+'<h3>내 진행 상태</h3><div class="grid">'+states.map((s,j)=>'<button class="'+(j===state(i)?'on':'')+'" onclick="setState('+i+','+j+')">'+s+'</button>').join('')+'</div><button class="wide primary" style="margin-top:15px" onclick="modal.close()">목록으로 돌아가기</button>';if(!modal.open)modal.showModal()}
-function toggle(i,j){let a=new Set(data[i]?.a||[]);a.has(j)?a.delete(j):a.add(j);data[i]={s:a.size===3?2:a.size?1:0,a:[...a]};save();openTask(i)}
-function setState(i,s){data[i]={s,a:s===2?[0,1,2]:s===1?(data[i]?.a||[]).slice(0,2):[]};save();openTask(i)}
-function help(){modal.innerHTML=head('첫날, 이렇게 시작하세요')+'<p>항목을 열고 마친 단계를 눌러 주세요. 신청 후에는 진행 중으로 두고, 사용 가능 여부까지 확인하면 완료로 바꿔요. 해당 없는 항목은 제외하면 준비율에서 빠져요.</p><h3>안내 기준 · 2026.12.17</h3><p>개인용 시범판입니다. 로그인이나 실제 접수 기능은 없어요. 공개 조직도를 기준으로 문의 부서를 추정했어요. 예상으로 표시한 접수처와 모든 절차는 내부 확인이 필요해요. MPKI와 GPKI는 업무에 따라 필요한 인증서만 신청하세요.</p><div class="hint"><a target="_blank" rel="noopener" href="https://dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519">공식 조직도 ↗</a>　<a target="_blank" rel="noopener" href="https://www.dapa.go.kr/dapa/emp/empSearch/empSearchView.do?menuSeq=3138&userDeptCode=Z0001811690207">재무팀 직원안내 ↗</a></div><p>공용 PC에서는 사용 후 기록을 지워 주세요. 다른 브라우저와 동기화되지 않아요.</p><button class="wide soft" onclick="resetAll()">이 브라우저의 기록 초기화</button>';modal.showModal()}
-const issueRoot='https://github.com/ai-studying-man/DAPA-START/issues'
-const titleInput=$('tipTitle'),bodyInput=$('tipBody')
-function goBoard(){$('board').scrollIntoView({block:'start'})}
-function countTip(){
- const n=Array.from(bodyInput.value).length
- $('counter').textContent=n+' / 15자'
- bodyInput.setCustomValidity(n>15?'공백 포함 15자 이내로 입력해 주세요.':bodyInput.value.trim()?'':'내용을 입력해 주세요.')
- titleInput.setCustomValidity(titleInput.value.trim()?'':'제목을 입력해 주세요.')
-}
-$('tipForm').oninput=countTip
-function validTip(){countTip();return $('tipForm').reportValidity()}
-$('tipForm').onsubmit=e=>{
- e.preventDefault()
- if(!validTip())return
- const url=new URL(issueRoot+'/new')
- url.searchParams.set('title','[꿀팁] '+titleInput.value.trim())
- url.searchParams.set('body',bodyInput.value.trim())
- window.open(url,'_blank','noopener,noreferrer')
- $('draftNote').textContent='GitHub에서 등록 후 새로고침을 눌러 주세요.'
-}
-function eraseTip(){
- try{localStorage.removeItem('welcomeDraft')}catch{}
- $('draft').replaceChildren();$('tipForm').reset();$('draftNote').textContent='';countTip()
-}
-function draftTip(){
- if(!validTip())return
- try{localStorage.setItem('welcomeDraft',JSON.stringify([titleInput.value,bodyInput.value]));showDraft();$('draftNote').textContent='이 브라우저에만 저장했어요.'}catch{$('draftNote').textContent='저장할 수 없는 브라우저예요.'}
-}
-function showDraft(){
- const saved=JSON.parse(localStorage.getItem('welcomeDraft')||'null')
- if(!saved)return
- $('draft').innerHTML='<div class="post"><small>내 초안 · 비공개</small><h3></h3><p></p><button class="soft">수정</button> <button onclick="eraseTip()">삭제</button></div>'
- $('draft').querySelector('h3').textContent=saved[0];$('draft').querySelector('p').textContent=saved[1]
- $('draft').querySelector('button').onclick=()=>{$('writer').open=true;[titleInput.value,bodyInput.value]=saved;countTip();titleInput.focus()}
-}
-try{showDraft()}catch{}
-async function readTips(){
- const status=$('boardStatus')
- status.textContent='공개 글을 불러오고 있어요.'
- try{
- const res=await fetch('https://api.github.com/repos/ai-studying-man/DAPA-START/issues?state=open&per_page=100',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
- if(!res.ok)throw Error()
- const posts=await res.json()
- $('posts').replaceChildren()
- for(const post of posts){
- const title=post.title?.match(/^\[꿀팁\]\s*(.{1,50})$/u)?.[1]?.trim(),body=post.body?.trim()
- if(post.pull_request||!Number.isInteger(post.number)||!title||!body||Array.from(body).length>15)continue
- const card=document.createElement('div');card.className='post'
- const link=document.createElement('a');link.href=issueRoot+'/'+post.number;link.target='_blank';link.rel='noopener noreferrer';link.textContent=title+' ↗'
- const line=document.createElement('p');line.textContent=body;card.append(link,line);$('posts').append(card)
- }
- status.textContent=$('posts').childElementCount?'최근 공개 글 기준':'아직 표시할 꿀팁이 없어요.'
- }catch{status.textContent='공개 글을 불러오지 못했어요. 연결 후 새로고침해 주세요.'}
-}
-const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();readTips()}})
-observer.observe($('board'))
-function resetAll(){if(confirm('체크한 기록과 이 기기의 꿀팁 초안을 지울까요?')){eraseTip();data={};save();choose(0);modal.close();try{localStorage.removeItem('dapaStartDemo1');localStorage.removeItem('dapaMotionSeen2')}catch{}showWelcome()}}
+const $=id=>document.getElementById(id)
 let introMotion=[]
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
 function showWelcome(){
@@ -257,12 +84,11 @@ $('welcome').onclose=()=>{
  $('welcome').classList.remove('leaving')
  introMotion.forEach(a=>a.cancel());introMotion=[]
  window.scrollTo(0,0)
- if(!quiet.matches)document.querySelectorAll('article,#query,.heading,.task').forEach((el,i)=>{if(i<8)el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{delay:i*65,duration:480,fill:'backwards',easing:'ease-out'})})
+ if(!quiet.matches)document.querySelectorAll('article,.entry').forEach((el,i)=>{if(i<8)el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{delay:i*65,duration:480,fill:'backwards',easing:'ease-out'})})
  
  document.body.style.overflow=''
  try{localStorage.setItem('dapaMotionSeen2','1')}catch{}
 }
-render()
 let seen=false
 try{seen=localStorage.getItem('dapaMotionSeen2')==='1'}catch{}
 if(!seen)showWelcome()

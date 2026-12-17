@@ -1,0 +1,39 @@
+name: DAPA Talk daily encrypted snapshot
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/talk.yml']
+permissions:
+  contents: write
+concurrency: talk-snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export encrypted tips
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, re, pathlib
+          rows=[]
+          while True:
+              url='https://dapa-talk-tips.wjddusgh4847.chatgpt.site/backup'+('?before='+str(rows[-1]['id']) if rows else '')
+              with urllib.request.urlopen(url,timeout=20) as res:
+                  batch=json.load(res)
+              assert isinstance(batch,list)
+              for row in batch:
+                  assert isinstance(row['id'],int) and (not rows or rows[-1]['id']>row['id'])
+                  assert re.fullmatch(r'[A-Za-z0-9+/]{16}\.[A-Za-z0-9+/=]{40,600}',row['box'])
+                  rows.append({'id':row['id'],'box':row['box']})
+              if len(batch)<50:break
+          pathlib.Path('talk/backup.json').write_text(json.dumps(rows,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add talk/backup.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'DAPA톡톡 암호화 일일 스냅샷'
+          git push origin HEAD:main
