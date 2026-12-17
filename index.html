@@ -2,7 +2,30 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202b3b;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}header{background:white}nav,main{max-width:1000px;margin:auto;padding:0 24px}nav,.flex,.row,.tabs{display:flex;align-items:center;gap:10px}nav,.flex{justify-content:space-between}nav{height:68px}strong{font-size:18px;letter-spacing:-.5px}em{color:#2376ef;font-style:normal}button,input,select{font:inherit;color:inherit;border:0;background:white;border-radius:13px;padding:12px;min-height:44px}button,select{cursor:pointer;font-weight:650}button:hover{filter:brightness(.96)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #76b5ff}nav button,.soft{background:#edf4ff;color:#1769db}main{padding-top:26px;padding-bottom:50px;display:grid;grid-template-columns:310px 1fr;gap:24px}aside{align-self:start;position:sticky;top:20px}article,.box,dialog{background:white;border-radius:23px;padding:22px}article{background:linear-gradient(145deg,#277ffe,#185add);color:white;position:relative;overflow:hidden}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-1px;line-height:1.38;margin:12px 0 24px}h2{font-size:21px;letter-spacing:-.7px}small,.sub,footer{color:#627084;font-size:13px}article svg{position:absolute;right:9px;top:35px;width:96px;transform:rotate(10deg)}progress{appearance:none;width:100%;height:9px;margin:12px 0 2px}progress::-webkit-progress-bar{background:#ffffff42;border-radius:20px}progress::-webkit-progress-value{background:white;border-radius:20px;transition:width .35s}article button{background:#ffffff20;color:white;padding:7px 10px;font-size:13px;flex:1}article button.on{background:white;color:#1766d0}.tabs{margin-top:16px;gap:5px}.box{margin-top:14px}aside .box button{display:flex;justify-content:space-between;width:100%;font-size:14px;text-align:left;padding:12px 9px}aside .box h3{margin:0 8px 9px}aside .box .on{background:#edf5ff;color:#1366dd}section{min-width:0}input{width:100%;padding:16px 18px}input::placeholder{color:#778699}.heading{margin:23px 0 12px}select{font-size:13px;background:white;max-width:49%}.task{width:100%;display:flex;align-items:center;text-align:left;gap:14px;padding:18px;margin-bottom:10px;border-radius:18px;box-shadow:0 2px 5px #15234804}.task span{flex:1}.task small{display:block;font-weight:450;margin-top:4px}.icon{width:46px;height:46px;border-radius:16px;background:var(--bg);color:var(--fg);display:grid;place-items:center;flex-shrink:0}.icon svg{width:25px;height:25px}b{font-size:12px;background:#f0f3f7;color:#546174;padding:5px 8px;border-radius:8px;white-space:nowrap}b.s1{color:#975600;background:#fff3d9}b.s2{background:#daf7ee;color:#087756}b.s3{color:#78818c}.task:after{content:'›';font-size:23px;color:#a6b1be}.task strong{font-size:16px}footer{margin-top:20px}a{color:#226ad0}dialog{border:none;width:min(490px,96%);max-height:92dvh;color:inherit;padding:25px}dialog::backdrop{background:#12213e66}dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(18px);opacity:.5}}dialog h2{margin:14px 0 5px}dialog h3{margin:19px 0 8px;font-size:16px}dialog p{font-size:14px;color:#48566a}.step{width:100%;display:flex;gap:12px;text-align:left;align-items:center;font-weight:500;padding:10px 0;font-size:14px}.step i{border-radius:50%;background:#eef2f7;font-style:normal;min-width:28px;height:28px;display:grid;place-items:center}.step[aria-pressed=true] i,.primary{background:#2478f7;color:white}.hint{padding:14px;background:#f3f7fc;border-radius:15px;margin:12px 0}.wide{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{background:#f1f4f8;font-size:14px}.grid .on{color:#fff;background:#2175f0}.dept{margin:19px 0 9px;font-size:15px}#mobile{display:none}#notice{margin-top:12px}#copy{font-size:13px;padding:5px 8px;min-height:35px;margin-top:8px}
 @media(max-width:760px){main{display:block;padding:15px}nav{height:58px;padding:0 16px}nav small,aside .box{display:none}aside{position:static;margin-bottom:15px}article{padding:18px}h1{margin:5px 0 12px;font-size:22px}article svg{top:12px;width:85px;right:20px}.tabs{margin-top:8px}#mobile{display:block;order:3;max-width:100%;width:100%}.heading{flex-wrap:wrap} .task{padding:15px 12px;gap:9px}.task:after{display:none}.task strong{font-size:15px}.task small{font-size:12px}.icon{width:39px;height:39px;border-radius:13px}.heading{margin:15px 0 10px}dialog{margin:auto auto 0;width:100%;max-width:100%;padding:20px 20px 32px;border-radius:23px 23px 0 0}h2{font-size:19px}nav button{font-size:13px}}
-.phone{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3e9f0;padding:9px 0;font-size:14px}.phone a{font-weight:700;background:#ebf4ff;padding:11px;border-radius:12px;text-decoration:none}.book summary{cursor:pointer;color:#1769db;font-weight:700;padding:10px 0}.book p{margin:6px 0}.book small{display:block;margin:7px 0}nav strong{white-space:nowrap}@media(max-width:760px){nav{gap:4px}nav strong{font-size:15px}nav button{padding:7px;font-size:12px}nav .row{gap:4px}}</style>
+.phone{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3e9f0;padding:9px 0;font-size:14px}.phone a{font-weight:700;background:#ebf4ff;padding:11px;border-radius:12px;text-decoration:none}.book summary{cursor:pointer;color:#1769db;font-weight:700;padding:10px 0}.book p{margin:6px 0}.book small{display:block;margin:7px 0}nav strong{white-space:nowrap}@media(max-width:760px){nav{gap:4px}nav strong{font-size:15px}nav button{padding:7px;font-size:12px}nav .row{gap:4px}}#welcome{margin:auto;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;background:#fcf6ee;color:#253958;overflow:auto}
+#welcome[open]{display:grid;place-items:center;animation:none}
+.letter{width:min(1120px,94%);display:grid;grid-template-columns:52% 48%;border-radius:32px;overflow:hidden;background:#fffdf9;box-shadow:0 22px 80px #75462e15}
+.gift{background:50% 50%/cover url('./welcome.webp')}
+.note{padding:clamp(32px,4vw,64px)}
+.note label{font-size:14px;font-weight:800;letter-spacing:2px;color:#2857a0}
+.note h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.055em;line-height:1.28;margin:18px 0 26px}
+.note p{font-size:clamp(15px,1.22vw,18px);line-height:1.85;color:#50596a;margin:14px 0;letter-spacing:-.035em;text-wrap:pretty}
+.note p:last-of-type{color:#264876;font-weight:700}
+.note button{background:#275ac1;color:white;margin-top:16px;padding:17px;font-size:17px;border-radius:17px}
+.note button span{margin-left:10px}
+@media(max-width:940px){.letter{display:block;width:min(100%,560px)}.gift{aspect-ratio:1.55;mask-image:linear-gradient(black 78%,transparent)}.note{text-align:center;padding:6px 16px 28px}.note p{font-size:clamp(13px,3.7vw,16px);line-height:1.7;margin:12px 0}.note h1{margin:10px 0 18px}.note button{max-width:390px;margin-top:9px}.note label{font-size:12px}}
+@media(max-width:560px){.letter{border-radius:0}#welcome{background:#fffdf9}}
+@media(prefers-reduced-motion:no-preference){#welcome[open] .note{animation:up .65s ease-out}#welcome[open] .gift{animation:arrive .9s ease-out}@keyframes arrive{from{opacity:.25}to{opacity:1}}}
+</style>
+<dialog id="welcome" aria-labelledby="hello"><div class="letter">
+<div class="gift" role="img" aria-label="아침 햇살 아래 손편지와 신분증이 담긴 파란 선물 상자"></div>
+<div class="note"><label>DAPA START</label>
+<h1 id="hello">당신의 첫 출근을 위한,<br>웰컴 행정 키트</h1>
+<p>누군가에게는 당연한 일이<br>처음 온 사람에게는 가장 어려운 일일 수 있습니다.</p>
+<p>누구를 만나느냐에 따라, 어느 부서에 배치되느냐에 따라<br>처음 접하는 정보가 달라지지 않도록.</p>
+<p>방위사업청에서의 첫걸음을 함께하겠습니다.</p>
+<button class="wide" autofocus onclick="finishWelcome()">나의 웰컴 키트 열어보기 <span aria-hidden="true">→</span></button>
+</div></div></dialog>
 <header><nav><strong><em>◆ DAPA</em> START　<small>방위사업청 전입 안내 · 시범판</small></strong><div class="row"><button onclick="directory()">부서별 연락처</button><button onclick="help()">이용 안내</button></div></nav></header>
 <main><aside><article>웰컴 행정 키트
 <svg viewBox="0 0 100 110" aria-hidden="true"><rect x="15" y="15" width="68" height="85" rx="15" fill="#1554be"/><rect x="12" y="10" width="68" height="85" rx="14" fill="#d6ebff"/><rect x="17" y="10" width="63" height="80" rx="12" fill="white"/><rect x="32" y="3" width="33" height="14" rx="6" fill="#94ceff"/><path d="M29 34h35M29 47h27M29 60h14" stroke="#a7ccff" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="77" r="23" fill="#27d7ac"/><path d="m59 77 7 7 14-15" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -10,7 +33,7 @@
 <div class="box"><h3>문의 부서별 보기</h3><div id="depart"></div></div></aside>
 <section><input id="query" type="search" placeholder="포털, 인증서, 주차 등 검색" aria-label="행정 업무 검색"><div class="flex heading"><h2 id="title"></h2><select id="mobile" aria-label="문의 부서 선택"></select><button class="soft" id="group" onclick="grouped=!grouped;render()">부서별 정렬</button></div>
 <div class="sub" style="margin-bottom:12px">시범판 · 예상 문의처와 절차는 소속 부서 서무에게 확인해 주세요.</div><div id="list"></div>
-<footer>방위사업청 전입 안내 · 비공식 시범 웹앱<br><p id="notice"></p>체크한 내용은 실제로 제출되지 않아요.　<a href="https://dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519" target="_blank" rel="noopener">방위사업청 조직도 ↗</a></footer></section></main>
+<footer><button class="soft" onclick="showWelcome()">환영 편지 다시 보기</button><br>방위사업청 전입 안내 · 비공식 시범 웹앱<br><p id="notice"></p>체크한 내용은 실제로 제출되지 않아요.　<a href="https://dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519" target="_blank" rel="noopener">방위사업청 조직도 ↗</a></footer></section></main>
 <dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),deps=['전체 부서','정보화데이터담당관','조직인사담당관','운영지원과 행정복지팀','운영지원과 비상기획보안팀','운영지원과 재무팀','소속 부서 서무'],states=['시작 전','진행 중','완료','해당 없음'],key='dapaStartDemo1'
@@ -70,6 +93,20 @@ function toggle(i,j){let a=new Set(data[i]?.a||[]);a.has(j)?a.delete(j):a.add(j)
 function setState(i,s){data[i]={s,a:s===2?[0,1,2]:s===1?(data[i]?.a||[]).slice(0,2):[]};save();openTask(i)}
 async function copyMsg(){try{await navigator.clipboard.writeText($('ask').innerText);$('copy').textContent='복사했어요'}catch{getSelection().selectAllChildren($('ask'));$('copy').textContent='선택한 문장을 복사해 주세요'}}
 function help(){modal.innerHTML=head('첫날, 이렇게 시작하세요')+'<p>항목을 열고 마친 단계를 눌러 주세요. 신청 후에는 진행 중으로 두고, 사용 가능 여부까지 확인하면 완료로 바꿔요. 해당 없는 항목은 제외하면 준비율에서 빠져요.</p><h3>안내 기준 · 2026.12.17</h3><p>개인용 시범판입니다. 로그인이나 실제 접수 기능은 없어요. 공개 조직도를 기준으로 문의 부서를 추정했어요. 예상으로 표시한 접수처와 모든 절차는 내부 확인이 필요해요. MPKI와 GPKI는 업무에 따라 필요한 인증서만 신청하세요.</p><div class="hint"><a target="_blank" rel="noopener" href="https://dapa.go.kr/dapa/page/selectPage.do?menuSeq=3137&pageSeq=3519">공식 조직도 ↗</a>　<a target="_blank" rel="noopener" href="https://www.dapa.go.kr/dapa/emp/empSearch/empSearchView.do?menuSeq=3138&userDeptCode=Z0001811690207">재무팀 직원안내 ↗</a></div><p>공용 PC에서는 사용 후 기록을 지워 주세요. 다른 브라우저와 동기화되지 않아요.</p><button class="wide soft" onclick="resetAll()">이 브라우저의 기록 초기화</button>';modal.showModal()}
-function resetAll(){if(confirm('체크한 기록을 모두 지울까요?')){data={};save();choose(0);modal.close()}}
+function resetAll(){if(confirm('체크한 기록을 모두 지울까요?')){data={};save();choose(0);modal.close();try{localStorage.removeItem('dapaWelcomeSeen')}catch{}showWelcome()}}
+function showWelcome(){
+ const letter=$('welcome')
+ letter.showModal()
+ letter.scrollTop=0
+ document.body.style.overflow='hidden'
+}
+function finishWelcome(){$('welcome').close()}
+$('welcome').onclose=()=>{
+ document.body.style.overflow=''
+ try{localStorage.setItem('dapaWelcomeSeen','1')}catch{}
+}
 render()
+let seen=false
+try{seen=localStorage.getItem('dapaWelcomeSeen')==='1'}catch{}
+if(!seen)showWelcome()
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>console.warn("Offline unavailable"));</script></html>
