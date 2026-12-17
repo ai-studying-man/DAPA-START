@@ -36,9 +36,24 @@ nav strong{white-space:normal}nav strong small{display:block;font-size:12px;marg
 .gift{display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffe9ce,#fffdf9);mask-image:none;height:auto;aspect-ratio:auto;min-width:0}
 .gift svg{display:block;max-height:100%;overflow:visible}
 @media(max-width:940px){.gift svg{max-height:34svh}.gift{background:#fffdf9}}
-.playWelcome{border-radius:50%;width:44px;height:44px;font-size:14px;padding:0 0 0 3px;flex:none}#manual{background:#eef3ff;color:#1c56ae;padding:10px;margin:6px auto;font-size:14px}.gift svg{aspect-ratio:640/440;height:auto}#welcome[open] .gift,#welcome[open] .note{animation:none}#welcome.playing .track{display:block}#welcome:not(.playing) .track{display:none} @media(max-width:380px){nav{gap:6px}.playWelcome{width:36px;height:36px;min-height:36px}nav strong small{font-size:11px}}</style>
+.playWelcome{border-radius:50%;width:44px;height:44px;font-size:14px;padding:0 0 0 3px;flex:none}#manual{background:#eef3ff;color:#1c56ae;padding:10px;margin:6px auto;font-size:14px}.gift svg{aspect-ratio:640/440;height:auto}#welcome[open] .gift,#welcome[open] .note{animation:none}#welcome.playing .track{display:block}#welcome:not(.playing) .track{display:none} @media(max-width:380px){nav{gap:6px}.playWelcome{width:36px;height:36px;min-height:36px}nav strong small{font-size:11px}}
+.cinema{display:grid;align-items:center;background:linear-gradient(160deg,#fffaf0,#f7e7cc);overflow:hidden}
+.film{position:relative;aspect-ratio:3/2;width:100%;overflow:hidden;isolation:isolate}
+.film img,.film:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film:after{content:"";background:linear-gradient(transparent 68%,#18243c88)}
+.film svg{position:absolute;bottom:1%;width:100%;left:0;z-index:1;filter:drop-shadow(0 1px 3px #884918)}
+.film img.failed{display:none}
+@media(max-width:940px){.film{max-width:56svh;margin:auto}.cinema{background:#fffdf9}}
+</style>
 <dialog id="welcome" aria-labelledby="hello"><div class="letter">
-<div class="gift" role="img" aria-label="부서장이 두 신규 직원에게 웰컴 키트를 건네자 두 사람이 기쁘게 웃습니다."></div>
+<div class="cinema" role="img" aria-label="백발의 부서장이 두 신규 직원에게 웰컴 키트를 건네고 동료들이 박수로 환영합니다.">
+<div class="film">
+<img src="./arrival-1.webp" fetchpriority="high" alt="">
+<img src="./arrival-2.webp" alt="">
+<img src="./arrival-3.webp" alt="">
+<svg viewBox="0 0 600 94" aria-hidden="true">
+<path pathLength="1" fill="none" stroke="#ffdf99" stroke-width="3.5" stroke-linecap="round" d="M-3 68 C80 80 153 18 238 54 S331 84 302 52 C240 -20 226 60 302 52 C384 39 356 -15 302 52 Q275 84 258 74 C286 94 309 21 360 54 S484 87 511 55 C533 27 501 23 506 45 C499 18 461 34 511 55 Q555 71 604 40"/>
+</svg></div></div>
 <div class="note">
 <div class="signature">DAPA START</div>
 <h1 id="hello">방위사업청의 새로운 가족이<br>되신 것을 환영합니다.</h1>
@@ -63,83 +78,28 @@ nav strong{white-space:normal}nav strong small{display:block;font-size:12px;marg
 const $=id=>document.getElementById(id)
 let introMotion=[]
 const quiet=matchMedia('(prefers-reduced-motion: reduce)')
-let raf=0,exitMotion=null
+let exitMotion=null
 function welcomeScene(moving){
-const panel=document.querySelector('.gift')
-const gradient=(id,a,b)=>'<linearGradient id="'+id+'" x2=".3" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'
-function face(type){
-const boss=type===0,woman=type===2,hair=boss?'#565368':'#382e40'
-return `<g class="face">
-<g fill="#f6b18b"><circle cx="-55" cy="3" r="12"/><circle cx="55" cy="3" r="12"/></g>
-<rect x="-57" y="-60" width="114" height="123" rx="52" fill="url(#peach)"/>
-<path fill="${hair}" d="${woman?'M-55 42Q-86-62-18-73Q51-96 63-18L57 29Q51-21 24-39Q-6-8-44-12Z':boss?'M-55 5Q-78-65-23-68Q30-92 55-55Q72-36 56 3L46-29Q5-16-31-37L-48-22Z':'M-55 9Q-78-28-55-57Q-66-76-33-69Q37-98 54-51Q71-41 56 6L43-24L32-14L19-37Q-7-13-45-11Z'}"/>
-<path d="M-35-5q9-6 18-2M17-7q9-4 18 2" stroke="${hair}" stroke-width="4" fill="none" stroke-linecap="round"/>
-${[-1,1].map(s=>`<g transform="scale(${s} 1)"><ellipse cx="35" cy="23" rx="12" ry="6" fill="#f68b74" opacity=".55"/><ellipse class="eyes" cx="25" cy="9" rx="4.5" ry="6" fill="#352938"/><path class="happy" d="M17 11q8-13 16 0" fill="none" stroke="#352938" stroke-width="4.5" stroke-linecap="round"/></g>`).join('')}
-${boss?'<path d="M-47-3h38v15a19 16 0 0 1-38 0ZM9-3h38v15a19 16 0 0 1-38 0ZM-9 6Q0 2 9 6" stroke="#433e50" stroke-width="3" fill="none"/>':''}
-<path d="M-3 14l-2 6h6" fill="none" stroke="#df9676" stroke-width="3" stroke-linecap="round"/>
-<path class="eyes" d="M-11 32q11 10 22 0" fill="none" stroke="#8c423e" stroke-width="4" stroke-linecap="round"/>
-<g class="happy"><path fill="#953f45" d="M-18 29Q0 34 18 29Q16 48 0 48T-18 29"/><path fill="#fff" d="M-15 30Q0 34 15 30L11 36H-11Z"/></g></g>`
-}
-function person(t,x,y,col){
-return `<g transform="translate(${x} ${y})"><g id="person${t}">
-${t===2?'<rect x="-67" y="-66" width="135" height="185" rx="60" fill="#382e40"/>':''}
-<path d="M-76 220L-69 119Q-68 82-22 74H22Q68 82 69 119L76 220Z" fill="${col}"/>
-<path d="M-32 77L0 177L32 77Z" fill="white"/><path d="M-17 45h34v32L0 92L-17 77Z" fill="#efaa83"/>
-<path d="M-34 76L0 182L34 76" stroke="#fff" opacity=".45" stroke-width="6" fill="none"/>
-${t===0?'<path d="M-10 93H10L5 106L12 146L0 177L-12 146L-5 106Z" fill="#ee9562"/><rect x="24" y="126" width="45" height="23" rx="4" fill="white"/><text x="46" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#314560">부서장</text>':'<path d="M-25 78L0 158L25 78" stroke="#305c94" stroke-width="4" fill="none"/>'}
-${face(t)}</g></g>`
-}
-function pair(s){
-const col=s<0?'#608dda':'#168d91'
-return `<g id="pair${s<0?1:2}" transform="translate(320 0) scale(${s} 1)">
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="give" stroke="#344966" stroke-width="35"/><path class="take" stroke="${col}" stroke-width="34"/></g>
-<g class="parcel"><rect x="-54" y="-34" width="108" height="77" rx="9" fill="url(#box)"/><rect x="-59" y="-40" width="118" height="22" rx="6" fill="#6b9fff"/><path d="M-9-40H9V43H-9Z" fill="#ffe19c"/><path d="M0-40C-56-39-31-84 0-40C56-39 31-84 0-40" stroke="#ffcd68" stroke-width="9" fill="none"/><circle cy="-41" r="9" fill="#ffb73e"/><path d="M0 21C-37 0 0-10 0 3C0-10 37 0 0 21" fill="#fff"/></g>
-<rect class="giver" width="35" height="23" rx="11" fill="#ffbd95"/>
-<g class="hands" fill="#ffc39f"><rect width="30" height="26" rx="12"/><rect x="95" width="30" height="26" rx="12"/></g>
-</g>`
-}
-panel.innerHTML=`<svg viewBox="0 0 640 440" width="100%" aria-hidden="true"><defs>
-${gradient('peach','#ffe1bd','#ffbd97')+gradient('box','#5289fa','#2854bc')+gradient('sky','#ffead1','#fff8ef')+gradient('jacket','#546887','#243750')}
-<clipPath id="frame"><rect width="640" height="440" rx="28"/></clipPath></defs>
-<g clip-path="url(#frame)"><rect width="640" height="440" fill="url(#sky)"/>
-<circle cx="316" cy="260" r="244" fill="#fff6e8"/>
-<path d="M0 0H140V250H0M500 0H640V250H500Z" fill="#fffdf4"/><path d="M70 0V250M570 0V250M0 96H140M500 96H640" stroke="#ffebd7" stroke-width="10"/>
-<path d="M-20 18Q320 115 660 18" stroke="#d9b595" fill="none" stroke-width="2"/>
-${Array.from({length:11},(_,i)=>'<path transform="translate('+(20+60*i)+' '+(66-1.6*(i-5)**2)+') rotate('+(5-i)*3+')" d="M-16 0H16L0 27Z" fill="'+['#ff957d','#ffcd69','#7eb6ea','#70c9bc'][i%4]+'"/>').join('')}
-${person(0,320,153,'url(#jacket)')+person(1,123,200,'#608dda')+person(2,517,200,'#168d91')}
-<rect y="396" width="640" height="44" fill="#f6c898"/>
-${pair(-1)+pair(1)}
-<g id="cheer">${Array.from({length:24},(_,i)=>'<rect width="8" height="16" rx="3" fill="'+['#ff8566','#ffbe42','#5296ee','#34b9aa'][i%4]+'"/>').join('')}</g></g></svg>`
-const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function draw(){
- if(!$('welcome').open)return
- const t=moving?(introMotion[introMotion.length-1]?.currentTime||0)/1000:9
- for(let i=0;i<3;i++){
- const side=i===1?-1:1,actor=$('person'+i),u=t-(i===1?0:2.9),reach=ease(u-.2),transfer=ease((u-1.2)/1.1),release=ease((u-1.25)/.85),smile=i?ease((u-1.65)*2):1
- const lift=i?Math.sin(Math.PI*ease((u-1.7)/.95))*11:0
- actor.querySelector('.face').setAttribute('transform','translate(0 '+(-lift)+') rotate('+(i?side*(-7+11*smile):5*Math.sin(t*1.3)*Math.min(1,Math.max(0,6-t)))+')')
- actor.querySelectorAll('.happy').forEach(e=>e.style.opacity=smile)
- actor.querySelectorAll('.eyes').forEach(e=>e.style.opacity=1-smile)
- if(!i)continue
- const group=$('pair'+i),move=(name,x,y)=>group.querySelector('.'+name).setAttribute('transform','translate('+x+' '+y+')')
- const x=68+50*reach+79*transfer,y=313-26*reach+41*transfer-lift
- const hand=x-60+94*(1-reach),hy=y+12+44*(1-reach)
- const gx=68+50*reach-84*release,gy=346-26*reach+26*release
- group.querySelector('.give').setAttribute('d','M54 257 Q'+(90+18*reach)+' 310 '+gx+' '+gy)
- group.querySelector('.take').setAttribute('d','M143 307 Q120 370 '+(hand+12)+' '+hy+' M251 307Q280 365 '+(hand+109)+' '+hy)
- move('parcel',x,y);move('giver',gx-17,gy-7);move('hands',hand,hy-10)
+ const film=document.querySelector('.film')
+ const shots=[...film.querySelectorAll('img')]
+ for(const img of shots) {
+   img.onerror=()=>img.classList.add('failed')
+   if(img.complete&&!img.naturalWidth)img.classList.add('failed')
  }
- Array.from($('cheer').children).forEach((el,i)=>{
- const v=(t-5.25-i%5*.09)/2.25
- el.style.opacity=v<0||v>1?0:1-ease((v-.62)/.38)
- el.setAttribute('transform','translate('+(320+Math.sin(i*5.7)*(140+i%6*42)*v*1.6)+' '+(180-(500+i%4*120)*v+900*v*v)+') rotate('+v*i*36+')')
+ if(!moving)return
+ function animate(el,frames,delay,duration){
+   introMotion.push(el.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'}))
+ }
+ animate(film,[{opacity:0},{opacity:1}],0,850)
+ shots.forEach((img,i)=>{
+   const start=[0,3400,7100][i]
+   if(i)animate(img,[{opacity:0},{opacity:1}],start,1100)
+   animate(img,[{transform:i===1?'scale(1.01)':'scale(1.085)'},{transform:i===1?'scale(1.07)':'scale(1)'}],start,4900)
  })
- if(t<8.1)raf=requestAnimationFrame(draw)
-}
-draw()
+ // Normalized SVG dash reveal, following the technique in maxwellito/vivus.
+ animate(film.querySelector('path'),[{strokeDasharray:'1 1',strokeDashoffset:'1'},{strokeDasharray:'1 1',strokeDashoffset:'0'}],7350,3500)
 }
 function stopMotion(){
- cancelAnimationFrame(raf)
  introMotion.forEach(a=>{a.onfinish=null;a.cancel()})
  introMotion=[]
  if(exitMotion){exitMotion.onfinish=null;exitMotion.cancel();exitMotion=null}

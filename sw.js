@@ -1,5 +1,5 @@
-const cacheName='dapa-start-v7';
-const assets=['./checklist/','./talk/','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const cacheName='dapa-start-v8';
+const assets=['./arrival-1.webp','./arrival-2.webp','./arrival-3.webp','./checklist/','./talk/','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys()) if(key.startsWith('dapa-start-') && key!==cacheName) await caches.delete(key);
