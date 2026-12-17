@@ -1,7 +1,7 @@
 # DAPA START | 웰컴 행정 키트
 
-**[DAPA START 바로가기 ↗](https://ai-studying-man.github.io/DAPA-Start/)**  
-<https://ai-studying-man.github.io/DAPA-Start/>
+**[DAPA START 바로가기 ↗](https://ai-studying-man.github.io/DAPA-START/)**  
+<https://ai-studying-man.github.io/DAPA-START/>
 
 방위사업청에서의 첫 출근을 환영합니다!
 
