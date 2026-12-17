@@ -1,5 +1,8 @@
 # DAPA START | 웰컴 행정 키트
 
+**[DAPA START 바로가기 ↗](https://ai-studying-man.github.io/DAPA-Start/)**  
+<https://ai-studying-man.github.io/DAPA-Start/>
+
 방위사업청에서의 첫 출근을 환영합니다!
 
 “포털 계정은 어디서 신청하지?” “전입 전에 쓰던 인증서를 계속 써도 될까?”
