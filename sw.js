@@ -1,4 +1,4 @@
-const cacheName='dapa-start-v2';
+const cacheName='dapa-start-v3';
 const assets=['./welcome.webp','./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(assets)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
