@@ -137,9 +137,9 @@ export function App() {
       <WelcomeModal open={welcomeOpen} onClose={closeWelcome} />
 
       {route === 'checklist' && profile === undefined && !welcomeOpen && (
-        <ChecklistAccess guest={checklist.data} onCancel={() => navigate('home')}
-          onSelect={(next, move) => {
-            checklist.select(next?.key, move)
+        <ChecklistAccess onCancel={() => navigate('home')}
+          onSelect={(next) => {
+            checklist.select(next?.key)
             setProfile(next)
           }} />
       )}

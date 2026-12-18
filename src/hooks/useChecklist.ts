@@ -47,8 +47,7 @@ export function useChecklist() {
   const [{ data, storageAvailable }, setStateObj] = useState(loadInitialStore)
 
   const [key, setKey] = useState(STORAGE_KEY)
-  const select = (nextKey = STORAGE_KEY, move = false) => {
-    if (move) localStorage.setItem(STORAGE_KEY, '{}')
+  const select = (nextKey = STORAGE_KEY) => {
     setKey(nextKey)
     if (nextKey === STORAGE_KEY) setStateObj(loadInitialStore())
     else setStateObj({data: JSON.parse(localStorage.getItem(nextKey) || '{}'), storageAvailable: true})
