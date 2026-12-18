@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
-  AlertCircle,
+  AlertCircle, Eye, ThumbsUp,
   ChevronDown,
   MessageCircleHeart,
   PenLine,
@@ -15,6 +15,11 @@ import { cn } from '../lib/cn'
 
 interface TalkPost {
   id: number
+  views: number
+  likes: number
+  number: number
+  position: number
+  liked?: boolean
   category?: string
   title: string
   body: string
@@ -30,6 +35,8 @@ export function TalkPage({
   onToast?: (text: string, tone?: 'success' | 'info') => void
 }) {
   const prefersReduced = useReducedMotion()
+  const [sort,setSort] = useState('latest')
+  const [pending,setPending] = useState<Set<number>>(new Set())
   const [posts, setPosts] = useState<TalkPost[]>([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
@@ -88,7 +95,7 @@ export function TalkPage({
       setErrorMsg(null)
       try {
         const result = await apiRequest<{ items: TalkPost[]; total: number }>(
-          `/tips?page=${targetPage}&size=${size}`,
+          `/tips?page=${targetPage}&size=${size}&sort=${sort}&category=${encodeURIComponent(categoryFilter==='전체'?'':categoryFilter)}`,
         )
         if (reqId !== reqIdRef.current) return
         const lastPage = Math.max(1, Math.ceil(result.total / size))
@@ -105,23 +112,32 @@ export function TalkPage({
         if (reqId === reqIdRef.current) setLoading(false)
       }
     },
-    [pageSize],
+    [pageSize, sort, categoryFilter],
   )
 
   useEffect(() => {
+    setExpandedId(null)
     void loadPosts(1)
   }, [loadPosts])
 
   const lastPage = Math.max(1, Math.ceil(total / pageSize))
 
-  const visiblePosts = useMemo(() => {
-    // Preserve server IDs for deletion. Number newest-first before filtering.
-    const numbered = posts.map((post, index) => ({
-      ...post, number: total - (page - 1) * pageSize - index,
-    }))
-    if (categoryFilter === '전체') return numbered
-    return numbered.filter((p) => (p.category || '기타') === categoryFilter)
-  }, [posts, categoryFilter, total, page, pageSize])
+  const visiblePosts = posts
+  async function reactToPost(id: number, liked?: boolean) {
+    if (pending.has(id)) return
+    setPending(prev=>new Set(prev).add(id))
+    try {
+      const key = 'dapa.talk.viewer.' + id
+      const viewer = localStorage.getItem(key) || crypto.randomUUID()
+      localStorage.setItem(key,viewer)
+      const stats = await apiRequest<{likes:number;views:number;liked:number}>('/feedback',{id,viewer,liked})
+      setPosts(list=>list.map(p=>p.id===id ? {...p,...stats,liked:Boolean(stats.liked)} : p))
+    } catch {
+      onToast?.('반응을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'info')
+    } finally {
+      setPending(prev=>{const next=new Set(prev);next.delete(id);return next})
+    }
+  }
 
   const openCreateModal = () => {
     setDeleteTarget(null)
@@ -328,6 +344,10 @@ export function TalkPage({
                   ? '불러오는 중...'
                   : `전체 ${total}개 · ${page}/${lastPage}쪽`}
               </span>
+              <select aria-label="정렬 기준" value={sort} onChange={e=>setSort(e.target.value)}
+                className="h-9 rounded-xl border border-slate-200 bg-white px-2 text-xs font-bold text-mint-700">
+                <option value="latest">최신순</option><option value="likes">추천순</option><option value="views">조회순</option>
+              </select>
               <select
                 aria-label="페이지당 게시글 수"
                 value={pageSize}
@@ -339,7 +359,7 @@ export function TalkPage({
                   } catch {
                     // ignore storage errors
                   }
-                  void loadPosts(1, nextSize)
+
                 }}
                 className="h-9 rounded-xl border border-slate-200/90 bg-white px-2.5 text-[12.5px] font-semibold text-slate-700"
               >
@@ -395,7 +415,10 @@ export function TalkPage({
                     <button
                       type="button"
                       aria-expanded={isOpen}
-                      onClick={() => setExpandedId(isOpen ? null : post.id)}
+                      onClick={() => {
+                        setExpandedId(isOpen ? null : post.id)
+                        if (!isOpen) void reactToPost(post.id)
+                      }}
                       className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-5"
                     >
                       <span className="w-10 shrink-0 text-[12.5px] font-semibold text-slate-400 tabular-nums">
@@ -412,6 +435,11 @@ export function TalkPage({
                         </div>
                         <div className="mt-1 truncate text-[15px] font-bold text-slate-900">
                           {post.title}
+                        </div>
+                        <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                          <Eye size={14}/> 조회 {post.views} <ThumbsUp className="ml-2" size={13}/> {post.likes}
+                          {post.likes>0 && post.position<=3 && <strong className="ml-1 text-orange-600">BEST</strong>}
+                          {Date.now()-Number(post.stamp)<86400000 && <strong className="ml-1 text-mint-700">NEW</strong>}
                         </div>
                       </div>
                       <ChevronDown
@@ -435,7 +463,13 @@ export function TalkPage({
                             <div className="rounded-2xl bg-mint-50/75 p-4 text-[14px] leading-relaxed text-slate-800 break-words">
                               {post.body}
                             </div>
-                            <div className="mt-2.5 flex justify-end">
+                            <div className="mt-2.5 flex justify-between">
+                              <button type="button" disabled={pending.has(post.id)} aria-pressed={!!post.liked}
+                                onClick={()=>void reactToPost(post.id,!post.liked)}
+                                className="flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-slate-600 aria-pressed:bg-mint-600 aria-pressed:text-white">
+                                <motion.span animate={post.liked&&!prefersReduced?{scale:[1,1.3,1]}:{scale:1}}><ThumbsUp size={16}/></motion.span>
+                                도움됐어요 {post.likes}
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => openDeleteModal(post)}

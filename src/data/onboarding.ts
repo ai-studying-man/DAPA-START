@@ -28,7 +28,7 @@ export const DEPARTMENTS = [
 ] as const
 
 export const STATE_LABELS: Record<TaskState, string> = {
-  0: '시작 전',
+  0: '미진행',
   1: '진행 중',
   2: '완료',
   3: '해당 없음',

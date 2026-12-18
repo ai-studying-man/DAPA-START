@@ -1,3 +1,4 @@
+import { CompletionCard } from '../components/CompletionCard'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import confetti from 'canvas-confetti'
@@ -13,11 +14,9 @@ import {
   PartyPopper,
   Phone,
   RotateCcw,
-  Search,
   ShieldAlert,
   Sparkles,
   Trash2,
-  X,
 } from 'lucide-react'
 import {
   DAPA_URLS,
@@ -98,10 +97,8 @@ export function ChecklistPage({
   onToast,
 }: ChecklistPageProps) {
   const prefersReduced = useReducedMotion()
-  const [filter, setFilter] = useState<0 | 1 | 2 | 3>(0) // 0: 전체, 1: 진행 중, 2: 완료, 3: 제외
-  const [dept, setDept] = useState(0)
-  const [grouped, setGrouped] = useState(false)
-  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<0 | 1 | 2 | 3>(0)
+  const [certificate,setCertificate] = useState(false)
   const [welfareOpen, setWelfareOpen] = useState(false)
   const [activeTaskId, setActiveTaskId] = useState<number | null>(null)
   const [modalContactsOpen, setModalContactsOpen] = useState(false)
@@ -118,6 +115,11 @@ export function ChecklistPage({
         colors: ['#1B5FD6', '#3B82F6', '#10B981', '#F59E0B'],
       })
     }
+    if (summary.allDone && !prevAllDone.current) {
+      setActiveTaskId(null)
+      setCertificate(true)
+    }
+    if (!summary.allDone) setCertificate(false)
     prevAllDone.current = summary.allDone
   }, [summary.allDone, prefersReduced])
 
@@ -127,36 +129,13 @@ export function ChecklistPage({
     setActiveTaskId(id)
   }
 
-  const normalizedQuery = query.toLowerCase().replaceAll(' ', '')
-
-  const visibleTasks = useMemo(() => {
-    const filtered = TASKS.filter((task) => {
-      if (filter !== 0 && getState(task.id) !== filter) return false
-      if (dept !== 0 && task.deptIndex !== dept) return false
-      if (!normalizedQuery) return true
-      const haystack = `${task.title}${task.keywords}${DEPARTMENTS[task.deptIndex]}`
-        .toLowerCase()
-        .replaceAll(' ', '')
-      return haystack.includes(normalizedQuery)
-    })
-    if (grouped) {
-      return [...filtered].sort((a, b) => a.deptIndex - b.deptIndex)
-    }
-    return filtered
-  }, [filter, dept, normalizedQuery, grouped, getState])
-
-  const sectionHeading = normalizedQuery
-    ? '검색 결과'
-    : filter === 1
-      ? '진행 중인 업무'
-      : filter === 2
-        ? '완료한 업무'
-        : filter === 3
-          ? '제외한 업무'
-          : dept !== 0
-            ? DEPARTMENTS[dept]
-            : '전체 행정 업무'
-
+  const ordered = useMemo(() => {
+    const priority = [1,0,2,3]
+    return [...TASKS].sort((a,b) => priority[getState(a.id)] - priority[getState(b.id)] || a.id - b.id)
+  }, [getState])
+  const nextTask = ordered.find(t => getState(t.id) < 2)
+  const visibleTasks = ordered.filter(t => !filter || getState(t.id) === (filter === 3 ? 0 : filter))
+  const sectionHeading = ['전체 행정 업무','진행 중인 업무','완료한 업무','미진행 업무'][filter]
   const activeTask = activeTaskId !== null ? TASKS[activeTaskId] : null
 
   return (
@@ -191,19 +170,14 @@ export function ChecklistPage({
             <span role="status">{saved ? '이 브라우저에 자동 저장' : '저장 실패 · 종료 시 사라져요'}</span>
             <button onClick={switchProfile} className="rounded-xl bg-white/20 px-3 py-2.5 font-bold">전환 · 다시 불러오기</button>
           </div>
-          {/* Linear progress bar */}
-          <div className="relative z-10 mt-4 h-2 w-full overflow-hidden rounded-full bg-white/20">
-            <motion.div
-              className="h-full rounded-full bg-white"
-              initial={false}
-              animate={{ width: `${summary.percent}%` }}
-              transition={
-                prefersReduced
-                  ? { duration: 0 }
-                  : { type: 'spring', stiffness: 120, damping: 20 }
-              }
-            />
-          </div>
+          {nextTask ? (
+            <button onClick={() => openTaskModal(nextTask.id)} className="relative mt-4 flex w-full items-center justify-between rounded-2xl bg-white/15 p-4 text-left hover:bg-white/25">
+              <span><span className="block text-xs text-blue-50">{getState(nextTask.id) === 1 ? '이어서 진행해 보세요' : '다음은 이걸 준비해 보세요'}</span>
+              <strong className="mt-1 block">{nextTask.title}</strong></span><ChevronRight size={20}/>
+            </button>
+          ) : summary.allDone ? (
+            <button onClick={() => setCertificate(true)} className="relative mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-white p-3 font-bold text-brand-700"><PartyPopper size={18}/>완료 인증 카드 보기</button>
+          ) : <p className="mt-4 text-sm">전체에서 필요한 업무를 다시 선택해 주세요.</p>}
 
           {/* Single-line Status Filter Pills (no 2-line wrapping!) */}
           <div
@@ -215,8 +189,8 @@ export function ChecklistPage({
               [
                 { id: 0, label: '전체', count: null },
                 { id: 1, label: '진행 중', count: summary.counts[1] },
+                { id: 3, label: '미진행', count: summary.counts[0] },
                 { id: 2, label: '완료', count: summary.counts[2] },
-                { id: 3, label: '제외', count: summary.counts[3] },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id
@@ -228,8 +202,6 @@ export function ChecklistPage({
                   aria-selected={active}
                   onClick={() => {
                     setFilter(tab.id)
-                    setDept(0)
-                    setQuery('')
                   }}
                   className={cn(
                     'relative flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 py-2 text-[12px] font-bold transition-colors active:scale-95',
@@ -266,183 +238,11 @@ export function ChecklistPage({
           </div>
         </section>
 
-        {/* Desktop Department Filter Box */}
-        <section className="hidden rounded-[22px] border border-slate-200/80 bg-white p-4 shadow-[var(--shadow-card)] lg:block">
-          <h2 className="px-2 pb-2 text-[13px] font-bold text-slate-500">
-            문의 부서별 보기
-          </h2>
-          <div className="space-y-1">
-            {DEPARTMENTS.map((name, idx) => {
-              const count =
-                idx === 0
-                  ? TASKS.length
-                  : TASKS.filter((t) => t.deptIndex === idx).length
-              const active = dept === idx
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => {
-                    setDept(idx)
-                    setFilter(0)
-                    setQuery('')
-                  }}
-                  className={cn(
-                    'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-[13.5px] font-semibold transition-colors',
-                    active
-                      ? 'bg-brand-50 text-brand-700'
-                      : 'text-slate-700 hover:bg-slate-50',
-                  )}
-                >
-                  <span className="truncate">{name}</span>
-                  <span
-                    className={cn(
-                      'rounded-md px-1.5 py-0.5 text-[11.5px] font-bold tabular-nums',
-                      active
-                        ? 'bg-brand-100/80 text-brand-700'
-                        : 'bg-slate-100 text-slate-500',
-                    )}
-                  >
-                    {count}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </section>
       </aside>
 
       {/* Right Workspace Column */}
       <section className="min-w-0 space-y-4">
-        {/* 100% Completion Celebration Banner */}
-        <AnimatePresence>
-          {summary.allDone && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="flex items-center gap-3.5 rounded-[20px] border border-emerald-200 bg-emerald-50/90 px-5 py-4 text-emerald-950"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                <PartyPopper className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[14.5px] font-extrabold">
-                  첫 출근 행정 준비를 모두 마쳤어요!
-                </div>
-                <p className="text-[12.5px] text-emerald-800/90">
-                  DAPA톡톡에서 선배들의 청사 생활 꿀팁도 함께 살펴보세요.
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Search Bar */}
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-slate-400"
-            aria-hidden="true"
-          />
-          <input
-            id="checklist-search"
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value)
-              if (e.target.value) {
-                setFilter(0)
-                setDept(0)
-              }
-            }}
-            placeholder="포털, 인증서, 주차, 공무원증 등 검색"
-            aria-label="행정 업무 검색"
-            className="h-[52px] w-full rounded-2xl border border-slate-200/80 bg-white pr-11 pl-11 text-[14.5px] text-slate-900 shadow-[var(--shadow-card)] placeholder:text-slate-400 focus:border-brand-500"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="검색어 지우기"
-              className="absolute top-1/2 right-2.5 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-
-        {/* Mobile Department Select */}
-        <div className="lg:hidden">
-          <select
-            aria-label="문의 부서 선택"
-            value={dept}
-            onChange={(e) => {
-              setDept(Number(e.target.value))
-              setFilter(0)
-              setQuery('')
-            }}
-            className="h-11 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13.5px] font-semibold text-slate-700 shadow-2xs"
-          >
-            {DEPARTMENTS.map((name, idx) => (
-              <option key={name} value={idx}>
-                부서: {name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Heading + Clear Segmented Sort Control */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div className="flex items-baseline gap-2">
-            <h2 className="text-[19px] font-extrabold tracking-tight text-slate-900">
-              {sectionHeading}
-            </h2>
-            <span className="text-[14px] font-bold text-brand-600 tabular-nums">
-              {visibleTasks.length}
-            </span>
-          </div>
-
-          <div
-            className="inline-flex rounded-xl border border-slate-200/80 bg-slate-100/90 p-0.5 text-[12.5px] font-bold"
-            role="group"
-            aria-label="정렬 기준"
-          >
-            {[
-              { id: false, label: '추천순' },
-              { id: true, label: '부서별' },
-            ].map((opt) => {
-              const active = grouped === opt.id
-              return (
-                <button
-                  key={opt.label}
-                  type="button"
-                  onClick={() => setGrouped(opt.id)}
-                  aria-pressed={active}
-                  className={cn(
-                    'relative rounded-[9px] px-3 py-1.5 transition-colors',
-                    active
-                      ? 'text-brand-700'
-                      : 'text-slate-500 hover:text-slate-800',
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="checklist-sort-pill"
-                      transition={
-                        prefersReduced
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 420, damping: 32 }
-                      }
-                      className="absolute inset-0 rounded-[9px] bg-white shadow-2xs"
-                    />
-                  )}
-                  <span className="relative z-10">{opt.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
+        <h2 className="text-lg font-bold">{sectionHeading} <span className="text-brand-600">{visibleTasks.length}</span></h2>
         {/* Subtle Notice */}
         <p className="text-[12.5px] text-slate-500">
           시범판 · 예상 문의처와 절차는 소속 부서 서무에게 최종 확인해 주세요.
@@ -511,8 +311,6 @@ export function ChecklistPage({
               type="button"
               onClick={() => {
                 setFilter(0)
-                setDept(0)
-                setQuery('')
               }}
               className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-brand-50 px-4 py-2 text-[13.5px] font-bold text-brand-700 transition-colors hover:bg-brand-100"
             >
@@ -523,9 +321,6 @@ export function ChecklistPage({
         ) : (
           <div className="space-y-2.5">
             {visibleTasks.map((task, idx) => {
-              const showGroupHeader =
-                grouped &&
-                (idx === 0 || visibleTasks[idx - 1].deptIndex !== task.deptIndex)
               const st = getState(task.id)
               const doneSteps = getSteps(task.id).length
 
@@ -537,11 +332,6 @@ export function ChecklistPage({
                     layout: { type: 'spring', stiffness: 420, damping: 34 },
                   }}
                 >
-                  {showGroupHeader && (
-                    <h3 className="mt-4 mb-2 px-1 text-[13px] font-bold text-slate-500 first:mt-1">
-                      {DEPARTMENTS[task.deptIndex]}
-                    </h3>
-                  )}
                   <BlurFade delay={Math.min(idx * 0.04, 0.24)} yOffset={8}>
                     <button
                       type="button"
@@ -758,6 +548,7 @@ export function ChecklistPage({
         )}
       </ResponsiveModal>
 
+      {certificate && summary.allDone && <CompletionCard name={displayName} count={summary.completed} excluded={summary.counts[3]} close={()=>setCertificate(false)}/>}
       {/* Department Directory Modal */}
       <ResponsiveModal
         open={directoryOpen}
@@ -846,8 +637,6 @@ export function ChecklistPage({
                   onClick={() => {
                     resetAll()
                     setFilter(0)
-                    setDept(0)
-                    setQuery('')
                     setConfirmReset(false)
                     onCloseHelp()
                     onToast?.('현재 체크리스트 기록을 초기화했어요', 'info')
