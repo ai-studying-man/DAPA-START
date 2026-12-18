@@ -10,10 +10,12 @@ import { BlurFade } from '../components/MotionPrimitives'
 import type { AppRoute } from '../components/AppShell'
 
 interface LandingPageProps {
+  displayName: string
   onNavigate: (route: AppRoute) => void
 }
 
 export function LandingPage({
+  displayName,
   onNavigate,
 }: LandingPageProps) {
   const prefersReduced = useReducedMotion()
@@ -195,7 +197,7 @@ export function LandingPage({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-[15px] min-[360px]:text-[16px] font-extrabold tracking-tight text-slate-900 sm:text-[18px]">
-                  D-DAY 출근 체크리스트
+                  <span className="block truncate text-sm text-brand-700">{displayName}</span>출근 체크리스트
                 </h2>
               </div>
               <p className="mt-1 text-[13.5px] text-slate-500 sm:text-[14px]">

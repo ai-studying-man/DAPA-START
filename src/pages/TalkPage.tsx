@@ -114,9 +114,13 @@ export function TalkPage({
   const lastPage = Math.max(1, Math.ceil(total / pageSize))
 
   const visiblePosts = useMemo(() => {
-    if (categoryFilter === '전체') return posts
-    return posts.filter((p) => (p.category || '기타') === categoryFilter)
-  }, [posts, categoryFilter])
+    // Preserve server IDs for deletion. Number newest-first before filtering.
+    const numbered = posts.map((post, index) => ({
+      ...post, number: total - (page - 1) * pageSize - index,
+    }))
+    if (categoryFilter === '전체') return numbered
+    return numbered.filter((p) => (p.category || '기타') === categoryFilter)
+  }, [posts, categoryFilter, total, page, pageSize])
 
   const openCreateModal = () => {
     setDeleteTarget(null)
@@ -387,7 +391,7 @@ export function TalkPage({
                       className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-slate-50/80 sm:px-5"
                     >
                       <span className="w-10 shrink-0 text-[12.5px] font-semibold text-slate-400 tabular-nums">
-                        #{post.id}
+                        #{post.number}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">

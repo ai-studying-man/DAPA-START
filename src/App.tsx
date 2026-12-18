@@ -1,3 +1,4 @@
+import { ChecklistAccess, type Profile } from './components/ChecklistAccess'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { HelpCircle, Phone, Play } from 'lucide-react'
@@ -29,7 +30,7 @@ function buildUrlForRoute(route: AppRoute): string {
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
   home: 'DAPA START · 첫 출근 행정 키트',
-  checklist: 'D-DAY 출근 체크리스트 · DAPA START',
+  checklist: '출근 체크리스트 · DAPA START',
   talk: 'DAPA톡톡 · DAPA START',
 }
 
@@ -67,6 +68,8 @@ export function App() {
   }, [])
 
   const checklist = useChecklist()
+  const [profile,setProfile] = useState<Profile | null>()
+  const displayName = profile ? profile.name + '님의' : profile === null ? '게스트의' : '나의'
 
   const navigate = useCallback((next: AppRoute) => {
     setRoute(next)
@@ -133,6 +136,13 @@ export function App() {
     <>
       <WelcomeModal open={welcomeOpen} onClose={closeWelcome} />
 
+      {route === 'checklist' && profile === undefined && !welcomeOpen && (
+        <ChecklistAccess guest={checklist.data} onCancel={() => navigate('home')}
+          onSelect={(next, move) => {
+            checklist.select(next?.key, move)
+            setProfile(next)
+          }} />
+      )}
       <AppShell
         route={route}
         onNavigate={navigate}
@@ -148,11 +158,17 @@ export function App() {
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
             {route === 'home' && (
-              <LandingPage onNavigate={navigate} />
+              <LandingPage displayName={displayName} onNavigate={navigate} />
             )}
 
-            {route === 'checklist' && (
+            {route === 'checklist' && profile !== undefined && (
               <ChecklistPage
+                displayName={displayName}
+                saved={checklist.storageAvailable}
+                switchProfile={() => {
+                  checklist.select()
+                  setProfile(undefined)
+                }}
                 getState={checklist.getState}
                 getSteps={checklist.getSteps}
                 toggleStep={checklist.toggleStep}

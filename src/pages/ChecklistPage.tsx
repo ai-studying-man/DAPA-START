@@ -37,6 +37,9 @@ import { ContactsPanel } from '../components/ContactsPanel'
 import { cn } from '../lib/cn'
 
 interface ChecklistPageProps {
+  displayName: string
+  saved: boolean
+  switchProfile: () => void
   getState: (taskId: number) => TaskState
   getSteps: (taskId: number) => number[]
   toggleStep: (taskId: number, stepIndex: number) => void
@@ -91,6 +94,7 @@ export function ChecklistPage({
   onCloseDirectory,
   helpOpen,
   onCloseHelp,
+  displayName, saved, switchProfile,
   onToast,
 }: ChecklistPageProps) {
   const prefersReduced = useReducedMotion()
@@ -171,9 +175,8 @@ export function ChecklistPage({
                 웰컴 행정 키트
               </div>
               <h1 className="mt-1 text-[21px] font-extrabold leading-tight tracking-tight">
-                D-DAY 출근
-                <br />
-                체크리스트
+                <span className="block truncate text-base text-blue-100">{displayName}</span>
+                <span className="text-[clamp(16px,5vw,21px)]">출근 체크리스트</span>
               </h1>
               <p className="mt-2.5 text-[13px] font-medium text-blue-100 tabular-nums">
                 {summary.activeTotal > 0
@@ -184,6 +187,10 @@ export function ChecklistPage({
             <CircularProgress percent={summary.percent} />
           </div>
 
+          <div className="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span role="status">{saved ? '이 브라우저에 자동 저장' : '저장 실패 · 종료 시 사라져요'}</span>
+            <button onClick={switchProfile} className="rounded-xl bg-white/20 px-3 py-2.5 font-bold">전환 · 다시 불러오기</button>
+          </div>
           {/* Linear progress bar */}
           <div className="relative z-10 mt-4 h-2 w-full overflow-hidden rounded-full bg-white/20">
             <motion.div
@@ -807,7 +814,7 @@ export function ChecklistPage({
           </div>
 
           <p className="text-[12.5px] text-slate-500">
-            체크 기록은 이 기기의 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 공용 PC에서는 사용 후 아래 버튼으로 기록을 초기화해 주세요.
+            체크 기록은 이 기기의 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다. 공용 PC에서는 사용 후 전환 버튼을 눌러 주세요. 아래 초기화는 현재 선택한 기록에만 적용됩니다.
           </p>
 
           {/* Subtle Destructive Action with In-App 2-Step Confirmation */}
@@ -818,7 +825,7 @@ export function ChecklistPage({
               className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50/70 px-4 py-2.5 text-[13.5px] font-bold text-red-700 transition-colors hover:bg-red-100/80"
             >
               <Trash2 className="h-4 w-4" />
-              이 브라우저의 기록 초기화
+              현재 체크리스트 기록 초기화
             </button>
           ) : (
             <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
@@ -843,7 +850,7 @@ export function ChecklistPage({
                     setQuery('')
                     setConfirmReset(false)
                     onCloseHelp()
-                    onToast?.('이 브라우저의 기록을 초기화했어요', 'info')
+                    onToast?.('현재 체크리스트 기록을 초기화했어요', 'info')
                   }}
                   className="flex-1 rounded-xl bg-red-600 py-2.5 text-[13px] font-bold text-white hover:bg-red-700"
                 >

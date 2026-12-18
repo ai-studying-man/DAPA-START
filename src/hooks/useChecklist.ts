@@ -46,15 +46,23 @@ function loadInitialStore(): { data: ChecklistStore; storageAvailable: boolean }
 export function useChecklist() {
   const [{ data, storageAvailable }, setStateObj] = useState(loadInitialStore)
 
+  const [key, setKey] = useState(STORAGE_KEY)
+  const select = (nextKey = STORAGE_KEY, move = false) => {
+    if (move) localStorage.setItem(STORAGE_KEY, '{}')
+    setKey(nextKey)
+    if (nextKey === STORAGE_KEY) setStateObj(loadInitialStore())
+    else setStateObj({data: JSON.parse(localStorage.getItem(nextKey) || '{}'), storageAvailable: true})
+  }
+
   const persist = useCallback((next: ChecklistStore) => {
     let ok = true
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+      localStorage.setItem(key, JSON.stringify(next))
     } catch {
       ok = false
     }
     setStateObj({ data: next, storageAvailable: ok })
-  }, [])
+  }, [key])
 
   const getState = useCallback(
     (taskId: number): TaskState => data[taskId]?.s ?? 0,
@@ -115,15 +123,17 @@ export function useChecklist() {
   // Sync across tabs if user opens two tabs
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) {
-        setStateObj(loadInitialStore())
+      if (e.key === key || e.key === null) {
+        try { setStateObj({ data: JSON.parse(e.newValue || '{}'), storageAvailable: true }) }
+        catch { setStateObj({data: {}, storageAvailable: false}) }
       }
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
-  }, [])
+  }, [key])
 
   return {
+    select,
     data,
     storageAvailable,
     getState,
