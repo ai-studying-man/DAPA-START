@@ -40,6 +40,7 @@ export function App() {
     const playParam = new URLSearchParams(window.location.search).get('play') === '1'
     return initial === 'home' || playParam
   })
+  const closeWelcome = useCallback(() => setWelcomeOpen(false), [])
   const [directoryOpen, setDirectoryOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
 
@@ -108,7 +109,7 @@ export function App() {
 
   return (
     <>
-      <WelcomeModal open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
+      <WelcomeModal open={welcomeOpen} onClose={closeWelcome} />
 
       <AppShell
         route={route}
@@ -125,12 +126,7 @@ export function App() {
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
             {route === 'home' && (
-              <LandingPage
-                onNavigate={navigate}
-                completedCount={checklist.summary.completed}
-                activeTotal={checklist.summary.activeTotal}
-                percent={checklist.summary.percent}
-              />
+              <LandingPage onNavigate={navigate} />
             )}
 
             {route === 'checklist' && (

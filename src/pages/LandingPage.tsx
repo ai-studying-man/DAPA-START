@@ -1,11 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowRight,
-  CheckCircle2,
   ClipboardCheck,
   MessageCircleHeart,
-  ShieldCheck,
-  Smartphone,
   Sparkles,
 } from 'lucide-react'
 import { BlurFade } from '../components/MotionPrimitives'
@@ -13,16 +10,10 @@ import type { AppRoute } from '../components/AppShell'
 
 interface LandingPageProps {
   onNavigate: (route: AppRoute) => void
-  completedCount: number
-  activeTotal: number
-  percent: number
 }
 
 export function LandingPage({
   onNavigate,
-  completedCount,
-  activeTotal,
-  percent,
 }: LandingPageProps) {
   const prefersReduced = useReducedMotion()
 
@@ -30,7 +21,7 @@ export function LandingPage({
     <div className="mx-auto max-w-[660px] space-y-5 py-2 sm:py-5">
       {/* Warm Modern Hero Card */}
       <BlurFade delay={0.02}>
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#143D99] via-[#1B5FD6] to-[#3B82F6] p-7 text-white shadow-[var(--shadow-hero)] sm:p-9">
+        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#143D99] via-[#1B5FD6] to-[#3B82F6] p-5 text-white shadow-[var(--shadow-hero)] sm:p-9">
           {/* Subtle organic depth glow */}
           <div
             className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-sky-300/25 blur-3xl"
@@ -45,7 +36,7 @@ export function LandingPage({
             <div className="max-w-[360px]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[12px] font-bold tracking-wide text-blue-50 backdrop-blur-xs">
                 <Sparkles className="h-3.5 w-3.5 text-amber-200" />
-                신규·전입 직원 웰컴키트
+                웰컴키트
               </span>
               <h1 className="mt-4 text-[28px] font-extrabold leading-[1.24] tracking-[-0.04em] sm:text-[36px]">
                 첫 출근,
@@ -53,16 +44,10 @@ export function LandingPage({
                 따뜻한 시작
               </h1>
               <p className="mt-3 text-[14.5px] leading-relaxed text-blue-100/95 sm:text-[15.5px]">
-                복잡한 첫날 행정 절차부터 선배들의 실전 꿀팁까지
-                <br className="hidden sm:inline" /> 한 곳에서 차근차근 준비해 보세요.
+                직원들의 경험이 담긴 페이지
               </p>
 
-              {completedCount > 0 && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-xs tabular-nums">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                  현재 {completedCount} / {activeTotal}건 완료 ({percent}%)
-                </div>
-              )}
+
             </div>
 
             {/* Signature Welcome Gift Box Illustration */}
@@ -71,7 +56,7 @@ export function LandingPage({
               aria-hidden="true"
               animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-[120px] shrink-0 rotate-6 drop-shadow-[0_14px_24px_rgba(10,30,100,0.32)] sm:w-[170px]"
+              className="w-[28%] shrink-0 rotate-6 drop-shadow-[0_14px_24px_rgba(10,30,100,0.32)] sm:w-[170px]"
             >
               <defs>
                 <linearGradient id="kit-ice" x2=".65" y2="1">
@@ -151,30 +136,27 @@ export function LandingPage({
       </BlurFade>
 
       {/* Two Primary Entry Cards */}
-      <div className="grid gap-3.5">
+      <nav aria-label="메뉴 선택" className="grid gap-3.5">
         <BlurFade delay={0.08}>
           <button
             type="button"
             onClick={() => onNavigate('checklist')}
-            className="group flex w-full items-center gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 text-left shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.99] sm:p-6"
+            className="group flex w-full items-center gap-2.5 sm:gap-4 rounded-[22px] border border-slate-200/80 bg-white p-3.5 text-left shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.99] sm:p-6"
           >
-            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-transform duration-200 group-hover:scale-105">
+            <div className="flex h-10 w-10 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-transform duration-200 group-hover:scale-105">
               <ClipboardCheck className="h-6.5 w-6.5" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[17px] font-extrabold tracking-tight text-slate-900 sm:text-[18px]">
+                <h2 className="text-[15px] min-[360px]:text-[16px] font-extrabold tracking-tight text-slate-900 sm:text-[18px]">
                   D-DAY 출근 체크리스트
                 </h2>
-                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11.5px] font-bold text-brand-700 tabular-nums">
-                  {completedCount}/{activeTotal} 완료
-                </span>
               </div>
               <p className="mt-1 text-[13.5px] text-slate-500 sm:text-[14px]">
-                포털 계정, 공무원증, 인증서, 주차 등 첫날 필수 6가지 행정 업무
+                첫날 신청하고 등록할 6가지
               </p>
             </div>
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:bg-brand-600 group-hover:text-white">
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:bg-brand-600 group-hover:text-white">
               <ArrowRight className="h-4.5 w-4.5" />
             </div>
           </button>
@@ -184,55 +166,27 @@ export function LandingPage({
           <button
             type="button"
             onClick={() => onNavigate('talk')}
-            className="group flex w-full items-center gap-4 rounded-[22px] border border-slate-200/80 bg-white p-5 text-left shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-mint-100 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.99] sm:p-6"
+            className="group flex w-full items-center gap-2.5 sm:gap-4 rounded-[22px] border border-slate-200/80 bg-white p-3.5 text-left shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-mint-100 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.99] sm:p-6"
           >
-            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-mint-50 text-mint-600 transition-transform duration-200 group-hover:scale-105">
+            <div className="flex h-10 w-10 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-mint-50 text-mint-600 transition-transform duration-200 group-hover:scale-105">
               <MessageCircleHeart className="h-6.5 w-6.5" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[17px] font-extrabold tracking-tight text-slate-900 sm:text-[18px]">
-                  DAPA톡톡
+                <h2 className="text-[15px] min-[360px]:text-[16px] font-extrabold tracking-tight text-slate-900 sm:text-[18px]">
+                  DAPA톡톡 <span className="text-xs font-medium text-slate-500">(자유게시판)</span>
                 </h2>
-                <span className="rounded-full bg-mint-50 px-2.5 py-0.5 text-[11.5px] font-bold text-mint-700">
-                  익명 자유게시판
-                </span>
               </div>
               <p className="mt-1 text-[13.5px] text-slate-500 sm:text-[14px]">
-                먼저 온 직원들이 나누는 청사 생활 꿀팁과 실무 노하우
+                먼저 온 직원들의 꿀팁과 노하우
               </p>
             </div>
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:bg-mint-600 group-hover:text-white">
+            <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-all group-hover:translate-x-0.5 group-hover:bg-mint-600 group-hover:text-white">
               <ArrowRight className="h-4.5 w-4.5" />
             </div>
           </button>
         </BlurFade>
-      </div>
-
-      {/* Subtle Trust / Feature Strip */}
-      <BlurFade delay={0.2}>
-        <div className="grid grid-cols-3 gap-2.5 pt-1 text-center">
-          {[
-            { icon: ShieldCheck, label: '로그인 불필요', sub: '브라우저 안전 저장' },
-            { icon: Smartphone, label: '모바일 최적화', sub: '홈 화면 앱 지원' },
-            { icon: CheckCircle2, label: '공식 연락처', sub: '원클릭 전화 연결' },
-          ].map((item) => {
-            const Icon = item.icon
-            return (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-slate-200/70 bg-white/80 px-2.5 py-3.5"
-              >
-                <Icon className="mx-auto h-4.5 w-4.5 text-brand-600" />
-                <div className="mt-1.5 text-[12.5px] font-bold text-slate-800">
-                  {item.label}
-                </div>
-                <div className="mt-0.5 text-[11px] text-slate-500">{item.sub}</div>
-              </div>
-            )
-          })}
-        </div>
-      </BlurFade>
+      </nav>
     </div>
   )
 }

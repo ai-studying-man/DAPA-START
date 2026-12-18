@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, RotateCcw, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { cn } from '../lib/cn'
 
 interface WelcomeModalProps {
@@ -32,8 +32,7 @@ const QUESTIONS = [
 export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
   const prefersReduced = useReducedMotion()
   const [slide, setSlide] = useState(0)
-  const [cycleKey, setCycleKey] = useState(0)
-  const [finished, setFinished] = useState(false)
+
 
   useEffect(() => {
     if (!open) return
@@ -52,24 +51,18 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
   useEffect(() => {
     if (!open) return
     setSlide(0)
-    setFinished(false)
-    if (prefersReduced) {
-      setFinished(true)
-      return
-    }
+
+    if (prefersReduced) return
     const t1 = window.setTimeout(() => setSlide(1), 3500)
     const t2 = window.setTimeout(() => setSlide(2), 7000)
-    const t3 = window.setTimeout(() => setFinished(true), 10800)
+    const t3 = window.setTimeout(onClose, 12000)
     return () => {
       window.clearTimeout(t1)
       window.clearTimeout(t2)
       window.clearTimeout(t3)
     }
-  }, [open, cycleKey, prefersReduced])
+  }, [open, onClose, prefersReduced])
 
-  const replay = () => {
-    setCycleKey((k) => k + 1)
-  }
 
   return (
     <AnimatePresence>
@@ -85,7 +78,7 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.985 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="relative grid h-dvh w-full max-w-[1080px] grid-cols-1 overflow-y-auto bg-[#FFFDF9] sm:h-auto sm:max-h-[92dvh] sm:rounded-[30px] sm:border sm:border-amber-900/10 sm:shadow-[0_28px_80px_rgba(92,56,28,0.14)] lg:grid-cols-[50%_50%] lg:overflow-hidden"
+            className="relative flex flex-col h-dvh w-full max-w-[1080px] lg:grid overflow-y-auto bg-[#FFFDF9] sm:h-auto sm:max-h-[92dvh] sm:rounded-[30px] sm:border sm:border-amber-900/10 sm:shadow-[0_28px_80px_rgba(92,56,28,0.14)] lg:grid-cols-[50%_50%]"
           >
             {/* Explicit top-right close button */}
             <button
@@ -98,10 +91,10 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
             </button>
 
             {/* Left Full-Bleed Visual Story Column (no letterboxing) */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-amber-950/10 lg:aspect-auto lg:min-h-[560px]">
+            <div className="relative shrink-0 aspect-[16/10] w-full overflow-hidden bg-amber-950/10 lg:aspect-auto lg:min-h-[560px]">
               <AnimatePresence mode="sync">
                 <motion.img
-                  key={`${cycleKey}-${slide}`}
+                  key={`${slide}`}
                   src={`${import.meta.env.BASE_URL}${SLIDES[slide].src}`}
                   alt={SLIDES[slide].alt}
                   initial={
@@ -136,7 +129,7 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
                 className="pointer-events-none absolute bottom-3 left-0 z-10 w-full drop-shadow-[0_1px_4px_rgba(120,62,18,0.55)]"
               >
                 <motion.path
-                  key={`ribbon-${cycleKey}`}
+                  key="ribbon"
                   d="M-3 68 C80 80 153 18 238 54 S331 84 302 52 C240 -20 226 60 302 52 C384 39 356 -15 302 52 Q275 84 258 74 C286 94 309 21 360 54 S484 87 511 55 C533 27 501 23 506 45 C499 18 461 34 511 55 Q555 71 604 40"
                   fill="none"
                   stroke="#FFDF99"
@@ -172,7 +165,7 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
             </div>
 
             {/* Right Editorial Welcome Note */}
-            <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-10 lg:px-12">
+            <div className="flex shrink-0 flex-col justify-center px-5 pt-9 pb-[max(24px,env(safe-area-inset-bottom))] sm:px-10 sm:py-10 lg:px-12">
               <div className="text-[12.5px] font-extrabold tracking-[0.16em] text-brand-700 uppercase">
                 DAPA START
               </div>
@@ -189,7 +182,7 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
               <div className="mt-6 space-y-2.5">
                 {QUESTIONS.map((q, idx) => (
                   <motion.div
-                    key={`${cycleKey}-${q.num}`}
+                    key={`${q.num}`}
                     initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
@@ -217,36 +210,26 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
                 </span>
               </p>
 
-              {/* Action Controls — Never auto-closes abruptly */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {/* Skip directly to the two home choices */}
+              <div className="mt-6 flex justify-center">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-3 text-[15.5px] font-bold text-white shadow-[0_8px_20px_rgba(27,95,214,0.28)] transition-all hover:bg-brand-700 active:scale-[0.98]"
+                  className="inline-flex min-h-[48px] w-full max-w-[300px] items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-3 text-[15.5px] font-bold text-white shadow-[0_8px_20px_rgba(27,95,214,0.28)] transition-all hover:bg-brand-700 active:scale-[0.98]"
                 >
                   <span>바로 시작하기</span>
                   <ArrowRight className="h-4.5 w-4.5" />
                 </button>
-                {finished && !prefersReduced && (
-                  <button
-                    type="button"
-                    onClick={replay}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[14px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                    <span>다시 보기</span>
-                  </button>
-                )}
               </div>
 
               {/* Non-destructive visual progress indicator */}
               {!prefersReduced && (
                 <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-amber-900/10">
                   <motion.div
-                    key={`bar-${cycleKey}`}
+                    key="bar"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ duration: 10.8, ease: 'linear' }}
+                    transition={{ duration: 12, ease: 'linear' }}
                     className="h-full origin-left rounded-full bg-brand-500/75"
                   />
                 </div>
