@@ -50,6 +50,7 @@ export function TalkPage({
   const [modalMode, setModalMode] = useState<'closed' | 'create' | 'delete'>('closed')
   const [deleteTarget, setDeleteTarget] = useState<TalkPost | null>(null)
   const [category, setCategory] = useState('')
+  const [nickname, setNickname] = useState('')
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
   const [pin, setPin] = useState('')
@@ -127,6 +128,7 @@ export function TalkPage({
     setCategory('')
     setSubject('')
     setMessage('')
+    setNickname('')
     setPin('')
     setFormError('')
     setModalMode('create')
@@ -134,6 +136,7 @@ export function TalkPage({
 
   const openDeleteModal = (post: TalkPost) => {
     setDeleteTarget(post)
+    setNickname('')
     setPin('')
     setFormError('')
     setModalMode('delete')
@@ -141,6 +144,7 @@ export function TalkPage({
 
   const closeModal = () => {
     setModalMode('closed')
+    setNickname('')
     setPin('')
     setFormError('')
   }
@@ -156,6 +160,10 @@ export function TalkPage({
     setFormError('')
 
     if (modalMode === 'create') {
+      if (!nickname.trim()) {
+        setFormError('닉네임을 입력해 주세요.')
+        return
+      }
       if (!category) {
         setFormError('카테고리를 선택해 주세요.')
         return
@@ -190,7 +198,7 @@ export function TalkPage({
           pin,
         })
         closeModal()
-        onToast?.('꿀팁이 등록되었어요')
+        onToast?.(`${nickname.trim()}님, 익명으로 등록했어요`)
         await loadPosts(1)
       }
     } catch (err) {
@@ -505,6 +513,17 @@ export function TalkPage({
         <form onSubmit={handleSubmit} className="space-y-4">
           {modalMode === 'create' && (
             <>
+              <div className="rounded-2xl bg-mint-50 p-4 text-[13px] leading-relaxed text-mint-700">
+                <strong className="block text-sm">걱정 마세요. 작성자는 ‘익명’으로 표시돼요.</strong>
+                체크리스트 이름과 닉네임은 게시되지 않아요. 닉네임은 내 화면의 등록 안내에만 쓰고 서버에 보내지 않아요.
+              </div>
+              <div>
+                <label htmlFor="talk-nickname" className="block text-[13px] font-bold text-slate-700">닉네임 (필수)</label>
+                <input id="talk-nickname" required autoComplete="off" maxLength={10}
+                  value={nickname} onChange={e=>setNickname(e.target.value)}
+                  placeholder="실명 대신 별명으로 10자 이내"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-base focus:border-mint-600 focus:bg-white"/>
+              </div>
               <div>
                 <label
                   htmlFor="talk-category"
@@ -600,7 +619,7 @@ export function TalkPage({
               htmlFor="talk-pin"
               className="block text-[13px] font-bold text-slate-700"
             >
-              삭제 비밀번호
+              삭제 비밀번호 (숫자 4자리 필수)
             </label>
             <input
               id="talk-pin"
@@ -620,7 +639,7 @@ export function TalkPage({
           <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-[12px] leading-relaxed text-slate-500">
             {modalMode === 'delete'
               ? '등록 시 설정한 숫자 4자리를 입력하면 즉시 삭제됩니다.'
-              : '누구나 볼 수 있는 공개 익명 게시판입니다. 개인정보와 내부 업무 정보는 작성하지 마세요. 비밀번호는 복구할 수 없습니다.'}
+              : '글은 누구나 볼 수 있어요. 이름·소속·내부 업무 정보는 적지 마세요. 삭제 번호는 체크리스트와 다르게 설정해 주세요. 분실 시 복구할 수 없어요.'}
           </p>
 
           {formError && (
