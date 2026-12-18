@@ -1,5 +1,11 @@
 import { useEffect, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import {
+  AnimatePresence,
+  motion,
+  useDragControls,
+  useReducedMotion,
+  type PanInfo,
+} from 'motion/react'
 import { X } from 'lucide-react'
 import { cn } from '../lib/cn'
 
@@ -23,6 +29,7 @@ export function ResponsiveModal({
   children,
 }: ResponsiveModalProps) {
   const prefersReduced = useReducedMotion()
+  const dragControls = useDragControls()
 
   useEffect(() => {
     if (!open) return
@@ -37,6 +44,12 @@ export function ResponsiveModal({
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [open, onClose])
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.y > 90 || info.velocity.y > 450) {
+      onClose()
+    }
+  }
 
   return (
     <AnimatePresence>
@@ -58,6 +71,12 @@ export function ResponsiveModal({
           />
 
           <motion.div
+            drag={prefersReduced ? false : 'y'}
+            dragControls={dragControls}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0.04, bottom: 0.55 }}
+            onDragEnd={handleDragEnd}
             initial={
               prefersReduced
                 ? { opacity: 1 }
@@ -67,7 +86,7 @@ export function ResponsiveModal({
             exit={
               prefersReduced
                 ? { opacity: 0 }
-                : { opacity: 0, y: 20, scale: 0.98 }
+                : { opacity: 0, y: 24, scale: 0.98 }
             }
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
             className={cn(
@@ -77,13 +96,24 @@ export function ResponsiveModal({
               maxWidthClass,
             )}
           >
-            {/* Mobile bottom-sheet grab handle */}
-            <div className="flex justify-center pt-2.5 pb-1 md:hidden" aria-hidden="true">
-              <div className="h-1 w-10 rounded-full bg-slate-300/80" />
+            {/* Mobile bottom-sheet interactive swipe grab handle */}
+            <div
+              onPointerDown={(e) => dragControls.start(e)}
+              className="flex cursor-grab touch-none justify-center pt-3 pb-1.5 active:cursor-grabbing md:hidden"
+              aria-hidden="true"
+            >
+              <div className="h-1.5 w-11 rounded-full bg-slate-300/90" />
             </div>
 
-            {/* Sticky Modal Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 pt-3 pb-4 md:px-6 md:pt-5">
+            {/* Sticky Modal Header (also acts as mobile swipe handle) */}
+            <div
+              onPointerDown={(e) => {
+                if (window.innerWidth < 768 && !(e.target as HTMLElement).closest('button')) {
+                  dragControls.start(e)
+                }
+              }}
+              className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 pt-2.5 pb-4 md:px-6 md:pt-5"
+            >
               <div className="min-w-0">
                 <div className="text-[11px] font-bold tracking-[0.1em] text-brand-600 uppercase">
                   {badge}

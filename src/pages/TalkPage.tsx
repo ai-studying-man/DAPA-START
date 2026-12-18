@@ -24,7 +24,11 @@ interface TalkPost {
 const TITLE_LIMIT = 10
 const BODY_LIMIT = 20
 
-export function TalkPage() {
+export function TalkPage({
+  onToast,
+}: {
+  onToast?: (text: string, tone?: 'success' | 'info') => void
+}) {
   const prefersReduced = useReducedMotion()
   const [posts, setPosts] = useState<TalkPost[]>([])
   const [total, setTotal] = useState(0)
@@ -172,6 +176,7 @@ export function TalkPage() {
       if (modalMode === 'delete' && deleteTarget) {
         await apiRequest('/remove', { id: deleteTarget.id, pin })
         closeModal()
+        onToast?.('게시글이 삭제되었어요', 'info')
         await loadPosts(page)
       } else {
         await apiRequest('/tips', {
@@ -181,6 +186,7 @@ export function TalkPage() {
           pin,
         })
         closeModal()
+        onToast?.('꿀팁이 등록되었어요')
         await loadPosts(1)
       }
     } catch (err) {
@@ -281,13 +287,24 @@ export function TalkPage() {
                     type="button"
                     onClick={() => setCategoryFilter(cat)}
                     className={cn(
-                      'rounded-full px-3 py-1.5 text-[12.5px] font-bold transition-colors',
+                      'relative rounded-full px-3 py-1.5 text-[12.5px] font-bold transition-colors',
                       active
-                        ? 'bg-mint-600 text-white shadow-2xs'
+                        ? 'text-white'
                         : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-slate-50',
                     )}
                   >
-                    {cat}
+                    {active && (
+                      <motion.span
+                        layoutId="talk-category-pill"
+                        transition={
+                          prefersReduced
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 420, damping: 32 }
+                        }
+                        className="absolute inset-0 rounded-full bg-mint-600 shadow-2xs"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
                   </button>
                 )
               })}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowRight,
@@ -16,12 +17,57 @@ export function LandingPage({
   onNavigate,
 }: LandingPageProps) {
   const prefersReduced = useReducedMotion()
+  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  })
 
   return (
     <div className="mx-auto max-w-[660px] space-y-5 py-2 sm:py-5">
       {/* Warm Modern Hero Card */}
       <BlurFade delay={0.02}>
-        <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#143D99] via-[#1B5FD6] to-[#3B82F6] p-5 text-white shadow-[var(--shadow-hero)] sm:p-9">
+        <section
+          onPointerMove={(e) => {
+            if (prefersReduced) return
+            const rect = e.currentTarget.getBoundingClientRect()
+            setSpot({
+              x: ((e.clientX - rect.left) / rect.width) * 100,
+              y: ((e.clientY - rect.top) / rect.height) * 100,
+              active: true,
+            })
+          }}
+          onPointerLeave={() => setSpot((s) => ({ ...s, active: false }))}
+          className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#143D99] via-[#1B5FD6] to-[#3B82F6] p-5 text-white shadow-[var(--shadow-hero)] sm:p-9"
+        >
+          {/* Interactive subtle spotlight glow */}
+          {!prefersReduced && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              style={{
+                opacity: spot.active ? 1 : 0,
+                background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(255,255,255,0.16), transparent 65%)`,
+              }}
+            />
+          )}
+
+          {/* Soft periodic diagonal sheen */}
+          {!prefersReduced && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-120%', opacity: 0 }}
+              animate={{ x: '220%', opacity: [0, 0.35, 0] }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                repeatDelay: 5.5,
+                ease: 'easeInOut',
+              }}
+              className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
+          )}
+
           {/* Subtle organic depth glow */}
           <div
             className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-sky-300/25 blur-3xl"
