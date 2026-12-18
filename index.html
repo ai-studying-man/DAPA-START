@@ -1,192 +1,26 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2376ef"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>DAPA START · 첫 출근 행정 키트</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202b3b;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}header{background:white}nav,main{max-width:1000px;margin:auto;padding:0 24px}nav,.flex,.row,.tabs{display:flex;align-items:center;gap:10px}nav,.flex{justify-content:space-between}nav{height:68px}strong{font-size:18px;letter-spacing:-.5px}em{color:#2376ef;font-style:normal}button,input,select{font:inherit;color:inherit;border:0;background:white;border-radius:13px;padding:12px;min-height:44px}button,select{cursor:pointer;font-weight:650}button:hover{filter:brightness(.96)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #76b5ff}nav button,.soft{background:#edf4ff;color:#1769db}main{padding-top:26px;padding-bottom:50px;display:grid;grid-template-columns:310px 1fr;gap:24px}aside{align-self:start;position:sticky;top:20px}article,.box,dialog{background:white;border-radius:23px;padding:22px}article{background:linear-gradient(145deg,#277ffe,#185add);color:white;position:relative;overflow:hidden}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-1px;line-height:1.38;margin:12px 0 24px}h2{font-size:21px;letter-spacing:-.7px}small,.sub,footer{color:#627084;font-size:13px}article svg{position:absolute;right:9px;top:35px;width:96px;transform:rotate(10deg)}progress{appearance:none;width:100%;height:9px;margin:12px 0 2px}progress::-webkit-progress-bar{background:#ffffff42;border-radius:20px}progress::-webkit-progress-value{background:white;border-radius:20px;transition:width .35s}article button{background:#ffffff20;color:white;padding:7px 10px;font-size:13px;flex:1}article button.on{background:white;color:#1766d0}.tabs{margin-top:16px;gap:5px}.box{margin-top:14px}aside .box button{display:flex;justify-content:space-between;width:100%;font-size:14px;text-align:left;padding:12px 9px}aside .box h3{margin:0 8px 9px}aside .box .on{background:#edf5ff;color:#1366dd}section{min-width:0}input{width:100%;padding:16px 18px}input::placeholder{color:#778699}.heading{margin:23px 0 12px}select{font-size:13px;background:white;max-width:49%}.task{width:100%;display:flex;align-items:center;text-align:left;gap:14px;padding:18px;margin-bottom:10px;border-radius:18px;box-shadow:0 2px 5px #15234804}.task span{flex:1}.task small{display:block;font-weight:450;margin-top:4px}.icon{width:46px;height:46px;border-radius:16px;background:var(--bg);color:var(--fg);display:grid;place-items:center;flex-shrink:0}.icon svg{width:25px;height:25px}b{font-size:12px;background:#f0f3f7;color:#546174;padding:5px 8px;border-radius:8px;white-space:nowrap}b.s1{color:#975600;background:#fff3d9}b.s2{background:#daf7ee;color:#087756}b.s3{color:#78818c}.task:after{content:'›';font-size:23px;color:#a6b1be}.task strong{font-size:16px}footer{margin-top:20px}a{color:#226ad0}dialog{border:none;width:min(490px,96%);max-height:92dvh;color:inherit;padding:25px}dialog::backdrop{background:#12213e66}dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(18px);opacity:.5}}dialog h2{margin:14px 0 5px}dialog h3{margin:19px 0 8px;font-size:16px}dialog p{font-size:14px;color:#48566a}.step{width:100%;display:flex;gap:12px;text-align:left;align-items:center;font-weight:500;padding:10px 0;font-size:14px}.step i{border-radius:50%;background:#eef2f7;font-style:normal;min-width:28px;height:28px;display:grid;place-items:center}.step[aria-pressed=true] i,.primary{background:#2478f7;color:white}.hint{padding:14px;background:#f3f7fc;border-radius:15px;margin:12px 0}.wide{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid button{background:#f1f4f8;font-size:14px}.grid .on{color:#fff;background:#2175f0}.dept{margin:19px 0 9px;font-size:15px}#mobile{display:none}#notice{margin-top:12px}#copy{font-size:13px;padding:5px 8px;min-height:35px;margin-top:8px}
-@media(max-width:760px){main{display:block;padding:15px}nav{height:58px;padding:0 16px}nav small,aside .box{display:none}aside{position:static;margin-bottom:15px}article{padding:18px}h1{margin:5px 0 12px;font-size:22px}article svg{top:12px;width:85px;right:20px}.tabs{margin-top:8px}#mobile{display:block;order:3;max-width:100%;width:100%}.heading{flex-wrap:wrap} .task{padding:15px 12px;gap:9px}.task:after{display:none}.task strong{font-size:15px}.task small{font-size:12px}.icon{width:39px;height:39px;border-radius:13px}.heading{margin:15px 0 10px}dialog{margin:auto auto 0;width:100%;max-width:100%;padding:20px 20px 32px;border-radius:23px 23px 0 0}h2{font-size:19px}nav button{font-size:13px}}
-.phone{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3e9f0;padding:9px 0;font-size:14px}.phone a{font-weight:700;background:#ebf4ff;padding:11px;border-radius:12px;text-decoration:none}.book summary{cursor:pointer;color:#1769db;font-weight:700;padding:10px 0}.book p{margin:6px 0}.book small{display:block;margin:7px 0}nav strong{white-space:nowrap}@media(max-width:760px){nav{gap:4px}nav strong{font-size:15px}nav button{padding:7px;font-size:12px}nav .row{gap:4px}}#welcome{margin:auto;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;background:#fcf6ee;color:#253958;overflow:auto}
-#welcome[open]{display:grid;place-items:center;animation:none}
-.letter{width:min(1120px,94%);display:grid;grid-template-columns:52% 48%;border-radius:32px;overflow:hidden;background:#fffdf9;box-shadow:0 22px 80px #75462e15}
-
-.note{padding:clamp(32px,4vw,64px)}
-.note label{font-size:14px;font-weight:800;letter-spacing:2px;color:#2857a0}
-.note h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.055em;line-height:1.28;margin:18px 0 26px}
-.note p{font-size:clamp(15px,1.22vw,18px);line-height:1.85;color:#50596a;margin:14px 0;letter-spacing:-.035em;text-wrap:pretty}
-.note p:last-of-type{color:#264876;font-weight:700}
-.note button{background:#275ac1;color:white;margin-top:16px;padding:17px;font-size:17px;border-radius:17px}
-.note button span{margin-left:10px}
-@media(max-width:940px){.letter{display:block;width:min(100%,560px)}.gift{aspect-ratio:1.55;mask-image:linear-gradient(black 78%,transparent)}.note{text-align:center;padding:6px 16px 28px}.note p{font-size:clamp(13px,3.7vw,16px);line-height:1.7;margin:12px 0}.note h1{margin:10px 0 18px}.note button{max-width:390px;margin-top:9px}.note label{font-size:12px}}
-@media(max-width:560px){.letter{border-radius:0}#welcome{background:#fffdf9}}
-@media(prefers-reduced-motion:no-preference){#welcome[open] .note{animation:up .65s ease-out}#welcome[open] .gift{animation:arrive .9s ease-out}@keyframes arrive{from{opacity:.25}to{opacity:1}}}
-.signature{color:#325f9f;letter-spacing:.14em;font-size:14px;font-weight:800}
-.note{padding:clamp(28px,3.3vw,52px)}
-.note h1{font-size:clamp(26px,2.4vw,36px);line-height:1.38}
-.questions>div{display:flex;align-items:center;gap:10px;margin:9px 0;text-align:left;background:#f9f4ee;border-radius:15px;padding:13px;font-size:clamp(14px,1.15vw,17px);letter-spacing:-.04em}
-.questions strong{color:#224e94;font-size:inherit}
-.questions i{font-style:normal;color:#94603e;font-weight:700;font-size:12px}
-.signoff{font-size:14px;color:#75675f}
-.controls{display:flex;gap:6px;justify-content:center}
-.controls button{flex:1;font-size:15px;padding:13px 5px}
-.track{height:3px;border-radius:4px;overflow:hidden;margin-top:14px;background:#ebe7e1}
-.track div{height:100%;background:#729bd8;transform-origin:left}
-@media(max-width:940px){.gift{height:clamp(130px,29svh,300px);width:100%;background-position:center 55%}.note{padding:8px 17px 20px}.note h1{font-size:clamp(21px,5.8vw,28px);margin:9px 0 13px}.questions>div{padding:10px;gap:7px;font-size:clamp(13px,3.6vw,16px)}.signoff{font-size:13px}.note .promise{margin:12px 0 4px}.track{margin-top:8px}}
-@media(prefers-reduced-motion:reduce){.track{display:none}dialog[open]{animation:none}}
-.brand{width:106px}nav strong{margin-right:auto}.controls button{max-width:300px;text-align:center}.controls{justify-content:center}
-@media(max-width:760px){nav{height:auto;min-height:60px;flex-wrap:wrap;padding:9px;gap:6px}.brand{width:clamp(64px,20vw,90px)}nav strong{font-size:14px}nav button{padding:5px;font-size:12px}}
-main{display:block;max-width:610px;margin:4vh auto}aside{position:static}article{padding:30px}article svg{width:26%;max-width:130px;top:15%;right:5%}article h1{font-size:clamp(26px,5vw,35px);margin:10px 0}article p{font-size:14px}.entry{display:flex;align-items:center;gap:16px;margin-top:16px;background:white;border-radius:22px;padding:25px 20px;text-decoration:none;color:#1c2b43;box-shadow:0 6px 24px #1b428009;transition:transform .2s}.entry:hover{transform:translateY(-3px)}.entry i{background:#edf4ff;color:#2271ed;border-radius:16px;padding:12px;display:flex}.entry svg{width:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.mint i{background:#dcf9ef;color:#008566}.entry small{display:block;margin-top:4px}.entry span{font-size:14px;color:#586778}.entry:after{content:'›';font-size:25px;color:#8995a5;margin-left:auto}footer{text-align:center}footer button{background:transparent}@media(max-width:500px){main{margin-top:6px}.entry{padding:20px 12px;gap:10px}.entry strong{font-size:16px}.entry i{padding:9px}article{padding:20px}article p{font-size:13px}}
-nav strong{white-space:normal}nav strong small{display:block;font-size:12px;margin-top:2px}nav{height:auto;min-height:72px}nav .row{flex-wrap:wrap}nav .brand{flex-shrink:0}
-.gift{display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffe9ce,#fffdf9);mask-image:none;height:auto;aspect-ratio:auto;min-width:0}
-.gift svg{display:block;max-height:100%;overflow:visible}
-@media(max-width:940px){.gift svg{max-height:34svh}.gift{background:#fffdf9}}
-.playWelcome{border-radius:50%;width:44px;height:44px;font-size:14px;padding:0 0 0 3px;flex:none}#manual{background:#eef3ff;color:#1c56ae;padding:10px;margin:6px auto;font-size:14px}.gift svg{aspect-ratio:640/440;height:auto}#welcome[open] .gift,#welcome[open] .note{animation:none}#welcome.playing .track{display:block}#welcome:not(.playing) .track{display:none} @media(max-width:380px){nav{gap:6px}.playWelcome{width:36px;height:36px;min-height:36px}nav strong small{font-size:11px}}
-.cinema{display:grid;align-items:center;background:linear-gradient(160deg,#fffaf0,#f7e7cc);overflow:hidden}
-.film{position:relative;aspect-ratio:3/2;width:100%;overflow:hidden;isolation:isolate}
-.film img,.film:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film:after{content:"";background:linear-gradient(transparent 68%,#18243c88)}
-.film svg{position:absolute;bottom:1%;width:100%;left:0;z-index:1;filter:drop-shadow(0 1px 3px #884918)}
-.film img.failed{display:none}
-@media(max-width:940px){.film{max-width:56svh;margin:auto}.cinema{background:#fffdf9}}
-
-.promise mark{color:#163d79;font-weight:800;background:linear-gradient(transparent 48%,#ffe58f 48% 95%,transparent 95%) left center/100% 100% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.kit{background:radial-gradient(ellipse at 80% 30%,#58baff 0%,transparent 40%),linear-gradient(122deg,#123dbb,#1667ed 62%,#338bfc);box-shadow:0 12px 28px #1763de22;isolation:isolate}
-.kit:before,.kit:after{content:"";position:absolute;z-index:-1;width:110%;height:95%;left:22%;top:53%;border-radius:50%;transform:rotate(-20deg);border:1px solid #ffffff30;background:#ffffff0c}
-.kit:after{top:65%;left:8%}
-.kit span{display:inline-block;border:1px solid #ffffff42;border-radius:30px;background:#ffffff1c;padding:5px 12px;font-size:13px;font-weight:700}
-.kit h1{line-height:1.24;letter-spacing:-.055em;margin:13px 0}
-.kit p{margin:0;color:#ebf6ff}
-.kit svg{width:41%;max-width:222px;right:2%;top:50%;transform:translateY(-50%) rotate(6deg)}
-@media(max-width:420px){.kit svg{right:0;top:44%;width:39%}.kit p{font-size:12px}}
-@keyframes floatKit{50%{transform:translateY(-7px)}}
-@keyframes unwrap{35%,65%{transform:translate(-6px,-23px) rotate(-6deg)}}
-@keyframes shineKit{0%,100%{opacity:.28}50%{opacity:1}}
-@media(prefers-reduced-motion:no-preference){
-body:has(#welcome:not([open])) .parcel{animation:floatKit 3.4s ease-in-out 2}
-body:has(#welcome:not([open])) .lid{transform-origin:110px 82px;animation:unwrap 2.25s .35s ease-in-out}
-body:has(#welcome:not([open])) .glints{animation:shineKit 1.7s ease-in-out 4}
-}
-</style>
-<dialog id="welcome" aria-labelledby="hello"><div class="letter">
-<div class="cinema" role="img" aria-label="백발의 부서장이 두 신규 직원에게 웰컴 키트를 건네고 동료들이 박수로 환영합니다.">
-<div class="film">
-<img src="./arrival-1.webp" fetchpriority="high" alt="">
-<img src="./arrival-2.webp" alt="">
-<img src="./arrival-3.webp" alt="">
-<svg viewBox="0 0 600 94" aria-hidden="true">
-<path pathLength="1" fill="none" stroke="#ffdf99" stroke-width="3.5" stroke-linecap="round" d="M-3 68 C80 80 153 18 238 54 S331 84 302 52 C240 -20 226 60 302 52 C384 39 356 -15 302 52 Q275 84 258 74 C286 94 309 21 360 54 S484 87 511 55 C533 27 501 23 506 45 C499 18 461 34 511 55 Q555 71 604 40"/>
-</svg></div></div>
-<div class="note">
-<div class="signature">DAPA START</div>
-<h1 id="hello">방위사업청의 새로운 가족이<br>되신 것을 환영합니다.</h1>
-<div class="questions">
-<div><i>01</i><span><strong>공무원증</strong>은 어디서 신청하는지,</span></div>
-<div><i>02</i><span>업무를 시작하려면 어떤 <strong>계정</strong>이 필요한지,</span></div>
-<div><i>03</i><span>나에게 제공되는 <strong>복지 혜택</strong>은 무엇인지.</span></div>
-</div>
-<p class="promise"><mark>당신의 첫 출근을 맞이해 줄 웰컴 행정키트</mark></p>
-
-<button id="manual" hidden onclick="showWelcome(true)">▶ 환영 애니메이션 재생</button><div class="controls"><button onclick="finishWelcome()">바로 시작하기</button></div>
-<div class="track"><div></div></div>
-</div></div></dialog>
-<header><nav><img class="brand" alt="방위사업청" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNS4wLjEsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4yIiBiYXNlUHJvZmlsZT0idGlueSIgaWQ9IuugiOydtOyWtF8xIg0KCSB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDIwNDggNjU4Ljg4Ig0KCSBvdmVyZmxvdz0idmlzaWJsZSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8Zz4NCgk8Zz4NCgkJPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTY0MS4wMjAxLDMzNi4wOTg4YzAsMTMxLjIwMzEtMTA2LjM3MTgsMjM3LjU2NTUtMjM3LjU2NTUsMjM3LjU2NTUNCgkJCWMtMTMxLjIwNjMsMC0yMzcuNTY1NS0xMDYuMzYyMy0yMzcuNTY1NS0yMzcuNTY1NWMwLTEzMS4xOTY4LDEwNi4zNTkyLTIzNy41NTkxLDIzNy41NjU1LTIzNy41NTkxDQoJCQlDNTM0LjY0ODMsOTguNTM5Niw2NDEuMDIwMSwyMDQuOTAyLDY0MS4wMjAxLDMzNi4wOTg4eiIvPg0KCQk8Zz4NCgkJCTxnPg0KCQkJCTxnPg0KCQkJCQk8Zz4NCgkJCQkJCTxnPg0KCQkJCQkJCTxnPg0KCQkJCQkJCQk8cGF0aCBmaWxsPSIjMDAzNzY0IiBkPSJNNTE0Ljk1NzUsMzE5LjU0MDRjLTM3Ljc4NzItMjUuNjgwOS04Ni4xNjQ4LTE1LjIyMzQtMTExLjYwMTYsMjMuMzg4OA0KCQkJCQkJCQkJYy0yMS4xNTgsMzIuMjczNC01My4xODE1LDM2LjI4OS02NS41MTY4LDM2LjI4OWMtNDAuNDU5NiwwLTY4LjA2NTItMjguNDM5NC03Ni4yNzA0LTU3Ljg1MTkNCgkJCQkJCQkJCWMwLDAtMC40MDExLTEuNDg5My0wLjUwNjEtMS44MjU5Yy0zLjIyNTQtMTIuMjk0OC00LjA0MDktMTguMTMzOC00LjA0MDktMzEuMTc5NQ0KCQkJCQkJCQkJYzAtNzAuMjk4Niw3Mi4xODMzLTE0OC42MDgsMTc2LjA1ODYtMTQ4LjYwOGMxMDYuNDE4MSwwLDE2Ny4zMjI2LDgxLjAwOTEsMTgzLjA1OTIsMTI2LjA0NDMNCgkJCQkJCQkJCWMtMC4zMTUxLTAuODQ2NS0wLjU3MTQtMS42LTAuODI3Ni0yLjM5NGMtMzAuMTkxMy04OC4wNzExLTExMy42OTM4LTE1MS4zNzI4LTIxMi4wNjEtMTUxLjM3MjgNCgkJCQkJCQkJCWMtMTIzLjY4MDYsMC0yMjQuMDA5OCwxMDAuMjc2Ni0yMjQuMDA5OCwyMjQuMDYyM2MwLDExMC42MTY2LDc5Ljc4MjMsMjA1LjI5MjUsMTkwLjQ3MjksMjA1LjI5MjUNCgkJCQkJCQkJCWM4OC4yMzgxLDAsMTQ3LjU2MzUtNDkuNDcxMSwxNzQuNzM2OS0xMTcuNjg0NkM1NTkuMzkzNSwzODYuMzc2Myw1NDguODQwNSwzNDIuNTUyMSw1MTQuOTU3NSwzMTkuNTQwNHoiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQkJPGc+DQoJCQkJCQkJCTxwYXRoIGZpbGw9IiNFNDAzMkUiIGQ9Ik02MTcuNTExMiwyNzAuMTQ2N2MtMTMuMTI2Mi00My45MzQ5LTc0LjQyMy0xMzAuMzkzOS0xODQuNDMwOC0xMzAuMzkzOQ0KCQkJCQkJCQkJYy0xMDMuODc1MywwLTE3Ni4wNTg2LDc4LjMwOTUtMTc2LjA1ODYsMTQ4LjYwOGMwLDEzLjA0NTgsMC44MTU1LDE4Ljg4NDgsNC4wNDA5LDMxLjE3OTUNCgkJCQkJCQkJCWMtMS4zNTAxLTUuMzg0Ny0yLjAzOTEtMTAuNzQ0MS0yLjAzOTEtMTUuOTg2NWMwLTczLjIzMzUsNzMuMzA3Ni0xMjMuOTYyMSwxNDguNjc1OC0xMjMuOTYyMQ0KCQkJCQkJCQkJYzEwMi4wNTMyLDAsMTg0Ljc2MSw4Mi43MTEsMTg0Ljc2MSwxODQuNzIxMmMwLDc5Ljk2NDYtNDYuMDI5NywxNDkuMjI4Ni0xMTIuODc0NSwxODIuNDc1djAuMDYxOA0KCQkJCQkJCQkJYzg2LjIwMjEtMzEuMjE5OCwxNDcuNzU4My0xMTMuNzk1MywxNDcuNzU4My0yMTAuNzU3M0M2MjcuMzQ0MiwzMTMuMTQyOCw2MjQuMjY3NSwyOTIuOTAyMiw2MTcuNTExMiwyNzAuMTQ2N3oiLz4NCgkJCQkJCQk8L2c+DQoJCQkJCQk8L2c+DQoJCQkJCTwvZz4NCgkJCQk8L2c+DQoJCQk8L2c+DQoJCTwvZz4NCgk8L2c+DQoJPGc+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik04NTEuNjY0NywzMzcuNDk0NEg3MzUuMTM4MlYyMjguOTQxaDI3LjUyNXYyOS4zMjU4aDYxLjk5MjdWMjI4Ljk0MWgyNy4wMDg3VjMzNy40OTQ0eg0KCQkJIE04MjQuNjU1OSwyODEuNjc0MWgtNjEuOTkyN3YzMi42NjkxaDYxLjk5MjdWMjgxLjY3NDF6IE05MDQuMzk3Nyw0MDAuNTE3NmMwLDcuNTQ4Ni0xLjU0MjUsMTQuNjIyNC00LjYyOTgsMjEuMjIxNA0KCQkJYy0zLjA4NTEsNi42MDEyLTcuMjAyOSwxMi4zODg1LTEyLjM0NjksMTcuMzY0Yy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODQsMTEuODMyNw0KCQkJYy03LjExOTgsMi45MTQ0LTE0LjYyMjQsNC4zNzM4LTIyLjUwNzksNC4zNzM4Yy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzgNCgkJCWMtNy4yMDI5LTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3OTctMTEuODMyN2MtNS4xNDQtNC45NzU1LTkuMjU5Ni0xMC43NjI4LTEyLjM0NjktMTcuMzY0DQoJCQljLTMuMDg3My02LjU5OS00LjYyOTgtMTMuNjcyOC00LjYyOTgtMjEuMjIxNGMwLTcuNTQ0MiwxLjU0MjUtMTQuNjYxOCw0LjYyOTgtMjEuMzUwNXM3LjIwMjktMTIuNTE1NCwxMi4zNDY5LTE3LjQ5MDkNCgkJCWM1LjMxNDctNC45NzMzLDExLjU3NjctOC45MTYxLDE4Ljc3OTctMTEuODMyN2M3LjIwMjktMi45MTQ0LDE0Ljc0NzEtNC4zNzM4LDIyLjYzNzEtNC4zNzM4DQoJCQljNy44ODU2LDAsMTUuMzg4MiwxLjQ1OTQsMjIuNTA3OSw0LjM3MzhjNy4xMTMyLDIuOTE2NiwxMy4zMzE1LDYuODU5NCwxOC42NDg0LDExLjgzMjcNCgkJCWM1LjE0NCw0Ljk3NTUsOS4yNjE4LDEwLjgwMjIsMTIuMzQ2OSwxNy40OTA5QzkwMi44NTUyLDM4NS44NTU4LDkwNC4zOTc3LDM5Mi45NzM0LDkwNC4zOTc3LDQwMC41MTc2eiBNODc3LjEzMDksNDAwLjI1OTUNCgkJCWMwLTguMzk5Ny0zLjA4NTEtMTUuNjQ2NC05LjI1OTYtMjEuNzM1NmMtNi4xNzI0LTYuMDg0OC0xMy40NjUtOS4xMzA1LTIxLjg2NDctOS4xMzA1Yy04LjQwNDIsMC0xNS42NTA4LDMuMDQ1Ny0yMS43MzU3LDkuMTMwNQ0KCQkJYy02LjA4OTIsNi4wODkyLTkuMTMyNywxMy4zMzU5LTkuMTMyNywyMS43MzU2YzAsOC40MDYzLDMuMDQzNSwxNS42MDcsOS4xMzI3LDIxLjYwODcNCgkJCWM2LjA4NDgsNi4wMDE3LDEzLjMzMTUsOS4wMDM2LDIxLjczNTcsOS4wMDM2YzguMzk5NywwLDE1LjY5MjMtMy4wMDE5LDIxLjg2NDctOS4wMDM2DQoJCQlDODc0LjA0NTgsNDE1Ljg2NjUsODc3LjEzMDksNDA4LjY2NTgsODc3LjEzMDksNDAwLjI1OTV6IE05MTUuNzE2MiwzNDIuODk2NmgtMjcuNzgxMVYyMjQuMDU1MmgyNy43ODExdjQzLjk4NTRoMzIuMTU0OXYyNy41MjUxDQoJCQloLTMyLjE1NDlWMzQyLjg5NjZ6Ii8+DQoJCTxwYXRoIGZpbGw9IiM1NzU3NTciIGQ9Ik0xMTE2LjYxNDMsMzgwLjE5NTVoLTYxLjczNjd2NjAuNzA4M2gtMjcuNzgxdi02MC43MDgzaC01OS40MjE4di0yNC42OTM4aDE0OC45Mzk1VjM4MC4xOTU1eg0KCQkJIE0xMTAxLjE4MDIsMjg0Ljc2MTRjMCw3LjcxNzEtMS41ODYzLDE1LjAwOTctNC43NTg5LDIxLjg2NDdjLTMuMTc0OCw2Ljg2MTYtNy41MDI3LDEyLjg2MzMtMTIuOTkwMiwxOC4wMDczDQoJCQljLTUuNDg5Niw1LjE0NC0xMS45MjAyLDkuMjIwMi0xOS4yOTE2LDEyLjIxNzhjLTcuMzc1NywzLjAwNDEtMTUuMTc4MSw0LjUwMjktMjMuNDA5NCw0LjUwMjkNCgkJCWMtOC4yMzEyLDAtMTYuMDM1OS0xLjQ5ODgtMjMuNDA3Mi00LjUwMjljLTcuMzc1OC0yLjk5NzYtMTMuODA2My03LjA3MzgtMTkuMjkzOC0xMi4yMTc4DQoJCQljLTUuNDg5Ny01LjE0NC05LjgxNzYtMTEuMTQ1Ny0xMi45OTAyLTE4LjAwNzNjLTMuMTc0OC02Ljg1NS00Ljc1ODktMTQuMTQ3Ni00Ljc1ODktMjEuODY0Nw0KCQkJYzAtNy43MTcxLDEuNTg0MS0xNS4wMDMxLDQuNzU4OS0yMS44NjQ3YzMuMTcyNi02Ljg1NzIsNy41MDA1LTEyLjg2MTEsMTIuOTkwMi0xOC4wMDUxYzUuNDg3NS01LjE0NjIsMTEuOTE4LTkuMjE4LDE5LjI5MzgtMTIuMjINCgkJCWM3LjM3MTMtMi45OTc2LDE1LjE3Ni00LjUwMDcsMjMuNDA3Mi00LjUwMDdjOC4yMzEzLDAsMTYuMDMzNywxLjUwMzIsMjMuNDA5NCw0LjUwMDdjNy4zNzE1LDMuMDAxOSwxMy44MDIsNy4wNzM4LDE5LjI5MTYsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE0NzksMTIuOTkwMiwxOC4wMDUxQzEwOTkuNTkzOSwyNjkuNzU4MiwxMTAxLjE4MDIsMjc3LjA0NDMsMTEwMS4xODAyLDI4NC43NjE0eiBNMTA3My45MTMyLDI4NC43NjE0DQoJCQljMC04LjkxMzktMy4yNjAxLTE2LjU5MTYtOS43NzM4LTIzLjAyMjJjLTYuNTIwMy02LjQzMDUtMTQuMzIwNC05LjY0NjktMjMuNDA5NC05LjY0NjljLTkuMDkxMiwwLTE2Ljg0NzYsMy4yMTY0LTIzLjI4MDMsOS42NDY5DQoJCQljLTYuNDMwNSw2LjQzMDUtOS42NDQ3LDE0LjEwODItOS42NDQ3LDIzLjAyMjJjMCw4LjkyMDUsMy4yMTQyLDE2LjU5MTYsOS42NDQ3LDIzLjAyMjINCgkJCWM2LjQzMjcsNi40MzI3LDE0LjE4OTEsOS42NDY5LDIzLjI4MDMsOS42NDY5YzkuMDg5LDAsMTYuODg5Mi0zLjIxNDIsMjMuNDA5NC05LjY0NjkNCgkJCUMxMDcwLjY1MzEsMzAxLjM1MywxMDczLjkxMzIsMjkzLjY4MTksMTA3My45MTMyLDI4NC43NjE0eiBNMTEzNC4zNjM0LDIyNC4wNTUyaDI3Ljc4MXYyMjQuMDUxNWgtMjcuNzgxVjIyNC4wNTUyeiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTI2Ni4wNjU4LDIyNS41OTc4bDczLjMxMTMsMTgxLjA5NDRsLTI0LjY5MzgsMTAuODAyMmwtNDguNjE3NC0xMjIuOTU3bC00OC4xMDMzLDEyNC43NTc3DQoJCQlsLTI1LjIxMDEtMTEuMDYwNEwxMjY2LjA2NTgsMjI1LjU5Nzh6IE0xMzg0LjkwNjEsNDQ4LjEwNjdoLTI3Ljc4VjIyNC4wNTUyaDI3Ljc4djg2LjQzMDVoMzIuMTU0OXYyNy43ODExaC0zMi4xNTQ5VjQ0OC4xMDY3eiIvPg0KCQk8cGF0aCBmaWxsPSIjNTc1NzU3IiBkPSJNMTU2My42ODM1LDI4Mi43MDQ2YzAsNy44OS0xLjU4ODUsMTUuMjY1Ny00Ljc1ODksMjIuMTIwN2MtMy4xNzcsNi44NjE2LTcuNTA0OSwxMi44NjMzLTEyLjk5MjQsMTguMDA3Mw0KCQkJYy01LjMxNjgsNS4xNDQtMTEuNjE4Myw5LjIyMDItMTguOTA2NSwxMi4yMTc4Yy03LjI5MDQsMy4wMDQxLTE1LjA0NjksNC41MDI5LTIzLjI3ODIsNC41MDI5DQoJCQljLTguMjMxMiwwLTE1Ljk5NDMtMS40OTg4LTIzLjI4MDMtNC41MDI5Yy03LjI5MDUtMi45OTc2LTEzLjU5NDEtNy4wNzM4LTE4LjkwNjYtMTIuMjE3OA0KCQkJYy01LjQ5MTgtNS4xNDQtOS44MTk3LTExLjE0NTctMTIuOTkwMS0xOC4wMDczYy0zLjE3Ny02Ljg1NS00Ljc1ODktMTQuMjMwOC00Ljc1ODktMjIuMTIwNw0KCQkJYzAtNy44ODU2LDEuNTgxOS0xNS4zMDUxLDQuNzU4OS0yMi4yNTJjMy4xNzA0LTYuOTQ0Nyw3LjQ5ODMtMTIuOTkwMiwxMi45OTAxLTE4LjEzNDJjNS4zMTI1LTUuMTQ0LDExLjYxNjEtOS4yMTU5LDE4LjkwNjYtMTIuMjINCgkJCWM3LjI4Ni0yLjk5NzYsMTUuMDQ5MS00LjUwMDcsMjMuMjgwMy00LjUwMDdjOC4yMzEzLDAsMTUuOTg3OCwxLjUwMzIsMjMuMjc4Miw0LjUwMDdjNy4yODgyLDMuMDA0MSwxMy41ODk3LDcuMDc2LDE4LjkwNjUsMTIuMjINCgkJCWM1LjQ4NzUsNS4xNDQsOS44MTU0LDExLjE4OTUsMTIuOTkyNCwxOC4xMzQyQzE1NjIuMDk1LDI2Ny4zOTk2LDE1NjMuNjgzNSwyNzQuODE5MSwxNTYzLjY4MzUsMjgyLjcwNDZ6IE0xNDU4LjczMTQsMzQ5LjA3MTENCgkJCWgyNy4yNjd2MjEuMDkyM2gxMjAuOTAwM3YtMjEuMDkyM2gyNy4yNjY4djk0LjY2MTdoLTE3NS40MzQxVjM0OS4wNzExeiBNMTUzNi45MzA3LDI4Mi43MDQ2DQoJCQljMC05LjA4OS0zLjIxNjMtMTYuODg5Mi05LjY0NjktMjMuNDA5NGMtNi40MzA1LTYuNTEzNy0xNC4xOTE0LTkuNzczOC0yMy4yODA0LTkuNzczOGMtOS4wOTExLDAtMTYuODkzNiwzLjI2MDEtMjMuNDA3Miw5Ljc3MzgNCgkJCWMtNi41MjAzLDYuNTIwMi05Ljc3NiwxNC4zMjA1LTkuNzc2LDIzLjQwOTRjMCw5LjA5MTIsMy4yNTU3LDE2Ljg0NzYsOS43NzYsMjMuMjc4MmM2LjUxMzcsNi40MzI3LDE0LjMxNjIsOS42NDY5LDIzLjQwNzIsOS42NDY5DQoJCQljOS4wODksMCwxNi44NDk5LTMuMjE0MiwyMy4yODA0LTkuNjQ2OUMxNTMzLjcxNDQsMjk5LjU1MjIsMTUzNi45MzA3LDI5MS43OTU4LDE1MzYuOTMwNywyODIuNzA0NnogTTE2MDYuODk4NywzOTIuODAwNg0KCQkJaC0xMjAuOTAwM3YyNy43ODExaDEyMC45MDAzVjM5Mi44MDA2eiBNMTU3MC44ODQyLDI3MC42MTM3aDM1LjUwMDR2LTQ2LjU1ODVoMjcuNzgxdjExOC41ODU0aC0yNy43ODF2LTQ3LjU4OTFoLTM1LjUwMDRWMjcwLjYxMzcNCgkJCXoiLz4NCgkJPHBhdGggZmlsbD0iIzU3NTc1NyIgZD0iTTE2NzAuOTQzNywyNjYuNzU2M3YtMjMuNDA5NGg1Mi40Nzcxdi0yMS44NjQ3aDI5LjU4MTh2MjEuODY0N2g0OS45MDM5djIzLjQwOTRoLTU0LjAxOTVsNTYuMDc2Myw1Ny4xMDQ3DQoJCQlsLTE4LjUxOTMsMTcuMjM0OWwtNDguMzYxNS01MC4xNTk5bC00Ny41ODksNTQuMjc1NmwtMTkuMDM1Ni0xNy43NDkxbDU2LjA3ODUtNjAuNzA2MUgxNjcwLjk0Mzd6IE0xODQ5LjcyMzEsNDAwLjUxNzYNCgkJCWMwLDcuNTQ4Ni0xLjU0NDcsMTQuNjIyNC00LjYyOTgsMjEuMjIxNGMtMy4wODczLDYuNjAxMi03LjIwMjksMTIuMzg4NS0xMi4zNDkxLDE3LjM2NA0KCQkJYy01LjMxNjgsNC45NzEyLTExLjUzNTIsOC45MTM5LTE4LjY0ODMsMTEuODMyN2MtNy4xMTc2LDIuOTE0NC0xNC42MjI0LDQuMzczOC0yMi41MDc5LDQuMzczOA0KCQkJYy03Ljg5LDAtMTUuNDM0Mi0xLjQ1OTQtMjIuNjM3MS00LjM3MzhjLTcuMjAzLTIuOTE4OC0xMy40NjUtNi44NjE2LTE4Ljc3NzUtMTEuODMyNw0KCQkJYy01LjE0NjItNC45NzU1LTkuMjYxOC0xMC43NjI4LTEyLjM0NjktMTcuMzY0Yy0zLjA4NzMtNi41OTktNC42MzItMTMuNjcyOC00LjYzMi0yMS4yMjE0YzAtNy41NDQyLDEuNTQ0Ny0xNC42NjE4LDQuNjMyLTIxLjM1MDUNCgkJCWMzLjA4NTEtNi42ODg3LDcuMjAwNy0xMi41MTU0LDEyLjM0NjktMTcuNDkwOWM1LjMxMjUtNC45NzMzLDExLjU3NDUtOC45MTYxLDE4Ljc3NzUtMTEuODMyNw0KCQkJYzcuMjAyOS0yLjkxNDQsMTQuNzQ3MS00LjM3MzgsMjIuNjM3MS00LjM3MzhjNy44ODU1LDAsMTUuMzkwNCwxLjQ1OTQsMjIuNTA3OSw0LjM3MzgNCgkJCWM3LjExMzIsMi45MTY2LDEzLjMzMTUsNi44NTk0LDE4LjY0ODMsMTEuODMyN2M1LjE0NjIsNC45NzU1LDkuMjYxOCwxMC44MDIyLDEyLjM0OTEsMTcuNDkwOQ0KCQkJQzE4NDguMTc4NSwzODUuODU1OCwxODQ5LjcyMzEsMzkyLjk3MzQsMTg0OS43MjMxLDQwMC41MTc2eiBNMTgyMi40NTYzLDQwMC4yNTk1YzAtOC4zOTk3LTMuMDg3My0xNS42NDY0LTkuMjYxOC0yMS43MzU2DQoJCQljLTYuMTcyNC02LjA4NDgtMTMuNDYyOC05LjEzMDUtMjEuODY0Ni05LjEzMDVjLTguNDA0MiwwLTE1LjY1MDksMy4wNDU3LTIxLjczNTcsOS4xMzA1DQoJCQljLTYuMDg5MSw2LjA4OTItOS4xMzI3LDEzLjMzNTktOS4xMzI3LDIxLjczNTZjMCw4LjQwNjMsMy4wNDM2LDE1LjYwNyw5LjEzMjcsMjEuNjA4Nw0KCQkJYzYuMDg0OCw2LjAwMTcsMTMuMzMxNSw5LjAwMzYsMjEuNzM1Nyw5LjAwMzZjOC40MDE5LDAsMTUuNjkyMy0zLjAwMTksMjEuODY0Ni05LjAwMzYNCgkJCUMxODE5LjM2OSw0MTUuODY2NSwxODIyLjQ1NjMsNDA4LjY2NTgsMTgyMi40NTYzLDQwMC4yNTk1eiBNMTg0MC45Nzc4LDM0OS4zMjcxdi01MC45MzIzaC0zOS4xMDE4di0yMy45MjE0aDM5LjEwMTh2LTUwLjQxODENCgkJCWgyNy43ODF2MTI1LjI3MTlIMTg0MC45Nzc4eiIvPg0KCTwvZz4NCjwvZz4NCjwvc3ZnPg0K"><strong><em>DAPA</em> START　<small>새로운 시작, 우리가 도울게요</small></strong><button class="playWelcome" aria-label="환영 애니메이션 재생" title="환영 애니메이션 재생" onclick="showWelcome(true)">▶</button></nav></header>
-<main><aside><article class="kit">
-<span>웰컴키트</span>
-<h1>첫 출근,<br>따뜻한 시작</h1><p>직원들의 경험이 담긴 페이지</p>
-<svg viewBox="0 0 220 220" aria-hidden="true">
-<defs>
-<linearGradient id="ice" x2=".65" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#bbddff"/></linearGradient>
-<linearGradient id="silk" x2=".25" y2="1"><stop stop-color="#fff2ac"/><stop offset=".6" stop-color="#ffca60"/><stop offset="1" stop-color="#f89331"/></linearGradient>
-<path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
-</defs>
-<ellipse cx="112" cy="192" rx="63" ry="10" fill="#09289c" opacity=".32"/>
-<g class="parcel">
-<path fill="#719fe5" d="M44 103L117 83 180 99 106 126Z"/>
-<path fill="url(#ice)" d="M44 103L106 121 106 191 49 171Q44 170 44 164Z"/>
-<path fill="#8abaff" d="M106 121L180 99V162Q180 168 174 170L106 191Z"/>
-<path fill="url(#silk)" d="M65 109L84 114V183L65 176Z"/><path fill="#ffa83e" d="M132 113L153 107V176L132 183Z"/>
-<g class="lid">
-<path fill="white" d="M37 84L115 63 187 81 105 105Z"/>
-<path fill="url(#ice)" d="M37 84L105 104V129L37 108Z"/><path fill="#accfff" d="M105 104L187 81V105L105 129Z"/>
-<path fill="url(#silk)" d="M60 91L140 69 160 74 82 97V122L60 115ZM64 77L86 71 158 90V114L134 121V96Z"/>
-<path fill="#d87b23" stroke="url(#silk)" stroke-width="10" d="M111 82C20 91 66 6 111 82C154 6 207 84 111 82Z"/>
-<rect x="99" y="66" width="25" height="22" rx="9" fill="url(#silk)"/>
-</g></g>
-<g class="glints" fill="#fff8d5"><use href="#star" x="34" y="48"/><use href="#star" x="192" y="134"/><use href="#star" x="173" y="27"/><circle cx="26" cy="139" r="4"/><circle cx="130" cy="22" r="3"/></g>
-</svg></article>
-<a href="./checklist/" class="entry"><i><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v4H9zM9 14l2 2 5-5"/></svg></i><div><strong>D-DAY 출근 체크리스트</strong><small>첫날 신청하고 등록할 6가지</small></div></a>
-<a href="./talk/" class="entry mint"><i><svg viewBox="0 0 24 24"><path d="M4 17a9 8 0 1 1 4 2l-5 2zM8 11h.1m4 0h.1m4 0h.1"/></svg></i><div><strong>DAPA톡톡 <span>(자유게시판)</span></strong><small>먼저 온 직원들의 꿀팁과 노하우</small></div></a>
-<footer><p>방위사업청 신규 직원 '웰컴 행정키트'(비공식 웹앱)</p></footer></aside></main>
-<script>
-const $=id=>document.getElementById(id)
-let introMotion=[]
-const quiet=matchMedia('(prefers-reduced-motion: reduce)')
-let exitMotion=null
-function welcomeScene(moving){
- const film=document.querySelector('.film')
- const shots=[...film.querySelectorAll('img')]
- for(const img of shots) {
-   img.onerror=()=>img.classList.add('failed')
-   if(img.complete&&!img.naturalWidth)img.classList.add('failed')
- }
- if(!moving)return
- function animate(el,frames,delay,duration){
-   introMotion.push(el.animate(frames,{duration,delay,fill:'both',easing:'ease-in-out'}))
- }
- animate(film,[{opacity:0},{opacity:1}],0,850)
- shots.forEach((img,i)=>{
-   const start=[0,3400,7100][i]
-   if(i)animate(img,[{opacity:0},{opacity:1}],start,1100)
-   animate(img,[{transform:i===1?'scale(1.01)':'scale(1.085)'},{transform:i===1?'scale(1.07)':'scale(1)'}],start,4900)
- })
- // Normalized SVG dash reveal, following the technique in maxwellito/vivus.
- animate(film.querySelector('path'),[{strokeDasharray:'1 1',strokeDashoffset:'1'},{strokeDasharray:'1 1',strokeDashoffset:'0'}],7350,3500)
-}
-function stopMotion(){
- introMotion.forEach(a=>{a.onfinish=null;a.cancel()})
- introMotion=[]
- if(exitMotion){exitMotion.onfinish=null;exitMotion.cancel();exitMotion=null}
-}
-function showWelcome(explicit=false){
- const letter=$('welcome')
- stopMotion()
- letter.classList.remove('leaving')
- if(!letter.open)letter.showModal()
- const moving=explicit||!quiet.matches
- letter.classList.toggle('playing',moving)
- $('manual').hidden=moving
- if(moving){
- const appear=(el,delay)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:720,delay,easing:'cubic-bezier(.2,.75,.3,1)',fill:'both'})
- introMotion=Array.from(letter.querySelectorAll('#hello,.questions>div,.promise,.signoff'),(el,i)=>appear(el,[120,1850,3500,5500,7500,8450][i]))
- introMotion.push(letter.querySelector(".promise mark").animate([{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%"}],{duration:950,delay:8150,fill:"both",easing:"ease-in-out"}))
- const bar=letter.querySelector('.track div').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:12000,fill:'both'})
- introMotion.push(bar)
- bar.onfinish=()=>{if(letter.open)finishWelcome()}
- }
- welcomeScene(moving)
- if(document.hidden)introMotion.forEach(a=>a.pause())
- letter.scrollTop=0
- document.body.style.overflow='hidden'
-}
-function finishWelcome(){
- const el=$('welcome')
- if(quiet.matches){el.close();return}
- if(el.classList.contains('leaving'))return
- el.classList.add('leaving')
- exitMotion=el.animate([{opacity:1},{opacity:0,transform:'translateY(-12px)'}],{duration:420,easing:'ease-in'})
- exitMotion.onfinish=()=>{if(el.open&&el.classList.contains('leaving'))el.close()}
-}
-$('welcome').onclose=()=>{
- $('welcome').classList.remove('leaving')
- stopMotion()
- window.scrollTo(0,0)
- if(!quiet.matches)document.querySelectorAll('article,.entry').forEach((el,i)=>{if(i<8)el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{delay:i*65,duration:480,fill:'backwards',easing:'ease-out'})})
- 
- document.body.style.overflow=''
-}
-document.addEventListener('visibilitychange',()=>{
- if(!$('welcome').open)return
- for(const a of introMotion){
- if(document.hidden)a.pause()
- else if(a.playState==='paused')a.play()
- }
-})
-window.addEventListener('pageshow',e=>{if(e.persisted)showWelcome()})
-showWelcome(new URLSearchParams(location.search).get('play')==='1')
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>console.warn("Offline unavailable"));</script></html>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1B5FD6" />
+    <meta
+      name="description"
+      content="방위사업청에 전입하는 신규 직원을 위한 D-DAY 출근 체크리스트와 선배들의 노하우 게시판 DAPA톡톡"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css"
+    />
+    <title>DAPA START · 첫 출근 행정 키트</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
