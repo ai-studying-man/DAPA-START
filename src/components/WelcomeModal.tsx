@@ -205,9 +205,23 @@ export function WelcomeModal({ open, onClose }: WelcomeModalProps) {
               </div>
 
               <p className="mt-6 text-[15.5px] font-bold text-brand-900 sm:text-[16.5px]">
-                <span className="highlight-mark px-0.5">
+                <motion.span
+                  initial={
+                    prefersReduced
+                      ? { backgroundSize: '100% 100%' }
+                      : { backgroundSize: '0% 100%' }
+                  }
+                  animate={{ backgroundSize: '100% 100%' }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0 }
+                      : { duration: 0.95, delay: 1.75, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  style={{ backgroundRepeat: 'no-repeat', backgroundPosition: 'left center' }}
+                  className="highlight-mark px-0.5"
+                >
                   당신의 첫 출근을 맞이해 줄 웰컴 행정키트
-                </span>
+                </motion.span>
               </p>
 
               {/* Skip directly to the two home choices */}

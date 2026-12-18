@@ -53,6 +53,7 @@ interface ChecklistPageProps {
   onCloseDirectory: () => void
   helpOpen: boolean
   onCloseHelp: () => void
+  onToast?: (text: string, tone?: 'success' | 'info') => void
 }
 
 function TaskIcon({ iconKey }: { iconKey: OnboardingTask['iconKey'] }) {
@@ -90,6 +91,7 @@ export function ChecklistPage({
   onCloseDirectory,
   helpOpen,
   onCloseHelp,
+  onToast,
 }: ChecklistPageProps) {
   const prefersReduced = useReducedMotion()
   const [filter, setFilter] = useState<0 | 1 | 2 | 3>(0) // 0: 전체, 1: 진행 중, 2: 완료, 3: 제외
@@ -223,17 +225,28 @@ export function ChecklistPage({
                     setQuery('')
                   }}
                   className={cn(
-                    'flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 py-2 text-[12px] font-bold transition-all active:scale-95',
+                    'relative flex min-h-[38px] items-center justify-center gap-1 whitespace-nowrap rounded-xl px-1.5 py-2 text-[12px] font-bold transition-colors active:scale-95',
                     active
-                      ? 'bg-white text-brand-700 shadow-xs'
+                      ? 'text-brand-700'
                       : 'bg-white/15 text-white/95 hover:bg-white/25',
                   )}
                 >
-                  <span>{tab.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="checklist-status-pill"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
                   {tab.count !== null && (
                     <span
                       className={cn(
-                        'tabular-nums text-[11px]',
+                        'relative z-10 tabular-nums text-[11px]',
                         active ? 'text-brand-600/80' : 'text-blue-100/85',
                       )}
                     >
@@ -387,32 +400,39 @@ export function ChecklistPage({
             role="group"
             aria-label="정렬 기준"
           >
-            <button
-              type="button"
-              onClick={() => setGrouped(false)}
-              aria-pressed={!grouped}
-              className={cn(
-                'rounded-[9px] px-3 py-1.5 transition-all',
-                !grouped
-                  ? 'bg-white text-brand-700 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800',
-              )}
-            >
-              추천순
-            </button>
-            <button
-              type="button"
-              onClick={() => setGrouped(true)}
-              aria-pressed={grouped}
-              className={cn(
-                'rounded-[9px] px-3 py-1.5 transition-all',
-                grouped
-                  ? 'bg-white text-brand-700 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800',
-              )}
-            >
-              부서별
-            </button>
+            {[
+              { id: false, label: '추천순' },
+              { id: true, label: '부서별' },
+            ].map((opt) => {
+              const active = grouped === opt.id
+              return (
+                <button
+                  key={opt.label}
+                  type="button"
+                  onClick={() => setGrouped(opt.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    'relative rounded-[9px] px-3 py-1.5 transition-colors',
+                    active
+                      ? 'text-brand-700'
+                      : 'text-slate-500 hover:text-slate-800',
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="checklist-sort-pill"
+                      transition={
+                        prefersReduced
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-[9px] bg-white shadow-2xs"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
@@ -503,7 +523,13 @@ export function ChecklistPage({
               const doneSteps = getSteps(task.id).length
 
               return (
-                <div key={task.id}>
+                <motion.div
+                  key={task.id}
+                  layout={prefersReduced ? false : 'position'}
+                  transition={{
+                    layout: { type: 'spring', stiffness: 420, damping: 34 },
+                  }}
+                >
                   {showGroupHeader && (
                     <h3 className="mt-4 mb-2 px-1 text-[13px] font-bold text-slate-500 first:mt-1">
                       {DEPARTMENTS[task.deptIndex]}
@@ -564,7 +590,7 @@ export function ChecklistPage({
                       <ChevronRight className="hidden h-4.5 w-4.5 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-500 sm:block" />
                     </button>
                   </BlurFade>
-                </div>
+                </motion.div>
               )
             })}
           </div>
@@ -637,7 +663,14 @@ export function ChecklistPage({
                       key={stepIdx}
                       type="button"
                       aria-pressed={checked}
-                      onClick={() => toggleStep(activeTask.id, stepIdx)}
+                      onClick={() => {
+                        const prevSteps = getSteps(activeTask.id)
+                        const willComplete = !checked && prevSteps.length === 2
+                        toggleStep(activeTask.id, stepIdx)
+                        if (willComplete) {
+                          onToast?.(`${activeTask.title} 완료!`)
+                        }
+                      }}
                       className={cn(
                         'flex w-full items-start gap-3 rounded-2xl border p-3.5 text-left text-[13.5px] leading-relaxed transition-all active:scale-[0.99]',
                         checked
@@ -645,7 +678,13 @@ export function ChecklistPage({
                           : 'border-slate-200/80 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/70',
                       )}
                     >
-                      <span
+                      <motion.span
+                        animate={
+                          checked && !prefersReduced
+                            ? { scale: [0.82, 1.12, 1] }
+                            : { scale: 1 }
+                        }
+                        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                         className={cn(
                           'mt-0.5 flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full text-[12px] font-bold transition-colors',
                           checked
@@ -654,7 +693,7 @@ export function ChecklistPage({
                         )}
                       >
                         {checked ? <AnimatedCheck checked={checked} /> : stepIdx + 1}
-                      </span>
+                      </motion.span>
                       <span className={cn(checked && 'font-medium text-slate-800')}>
                         {stepText}
                       </span>
@@ -676,7 +715,13 @@ export function ChecklistPage({
                     <button
                       key={st}
                       type="button"
-                      onClick={() => setTaskState(activeTask.id, st)}
+                      onClick={() => {
+                        const prev = getState(activeTask.id)
+                        setTaskState(activeTask.id, st)
+                        if (st === 2 && prev !== 2) {
+                          onToast?.(`${activeTask.title} 완료!`)
+                        }
+                      }}
                       aria-pressed={active}
                       className={cn(
                         'min-h-[42px] rounded-xl px-3 py-2 text-[13px] font-bold transition-all active:scale-95',
@@ -798,6 +843,7 @@ export function ChecklistPage({
                     setQuery('')
                     setConfirmReset(false)
                     onCloseHelp()
+                    onToast?.('이 브라우저의 기록을 초기화했어요', 'info')
                   }}
                   className="flex-1 rounded-xl bg-red-600 py-2.5 text-[13px] font-bold text-white hover:bg-red-700"
                 >

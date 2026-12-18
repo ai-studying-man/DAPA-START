@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { HelpCircle, Phone, Play } from 'lucide-react'
 import { AppShell, type AppRoute } from './components/AppShell'
 import { WelcomeModal } from './components/WelcomeModal'
+import { ToastViewport, type ToastMessage } from './components/Toast'
 import { LandingPage } from './pages/LandingPage'
 import { ChecklistPage } from './pages/ChecklistPage'
 import { TalkPage } from './pages/TalkPage'
@@ -43,6 +44,27 @@ export function App() {
   const closeWelcome = useCallback(() => setWelcomeOpen(false), [])
   const [directoryOpen, setDirectoryOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [toast, setToast] = useState<ToastMessage | null>(null)
+  const toastTimerRef = useRef<number | null>(null)
+
+  const showToast = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current)
+    }
+    setToast({ id: Date.now(), text, tone })
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null)
+      toastTimerRef.current = null
+    }, 2200)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current)
+      }
+    }
+  }, [])
 
   const checklist = useChecklist()
 
@@ -141,13 +163,16 @@ export function App() {
                 onCloseDirectory={() => setDirectoryOpen(false)}
                 helpOpen={helpOpen}
                 onCloseHelp={() => setHelpOpen(false)}
+                onToast={showToast}
               />
             )}
 
-            {route === 'talk' && <TalkPage />}
+            {route === 'talk' && <TalkPage onToast={showToast} />}
           </motion.div>
         </AnimatePresence>
       </AppShell>
+
+      <ToastViewport toast={toast} />
     </>
   )
 }
